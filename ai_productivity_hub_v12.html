@@ -1,0 +1,3271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Productivity Hub v7 - AI Assistant + Habit Tracker</title>
+    <script type="text/javascript" nonce="9e783dc0b1db4af0b58862b7c18" src="//local.adguard.org?ts=1756521050723&amp;type=content-script&amp;dmn=private-us-east-1.manuscdn.com&amp;url=https%3A%2F%2Fprivate-us-east-1.manuscdn.com%2FsessionFile%2FhOsRNqgEweR67VeLzwIz7C%2Fsandbox%2FNaQNVjmdUPJj3sld0J8g06_1756521708659_na1fn_L2hvbWUvdWJ1bnR1L2FpX3Byb2R1Y3Rpdml0eV9odWJfdjc.html%3FPolicy%3DeyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9wcml2YXRlLXVzLWVhc3QtMS5tYW51c2Nkbi5jb20vc2Vzc2lvbkZpbGUvaE9zUk5xZ0V3ZVI2N1ZlTHp3SXo3Qy9zYW5kYm94L05hUU5Wam1kVVBKajNzbGQwSjhnMDZfMTc1NjUyMTcwODY1OV9uYTFmbl9MMmh2YldVdmRXSjFiblIxTDJGcFgzQnliMlIxWTNScGRtbDBlVjlvZFdKZmRqYy5odG1sIiwiQ29uZGl0aW9uIjp7IkRhdGVMZXNzVGhhbiI6eyJBV1M6RXBvY2hUaW1lIjoxNzk4NzYxNjAwfX19XX0_%26Key-Pair-Id%3DK2HSFNDJXOU9YS%26Signature%3DD9XJZGF6DVlzg2RyKrE8ur0MnB0WIdfqMKETKZugHxE740mDc07Y-ZtKlsNDYevzHZ90T8O8nCqMk0Ei3nCkuygFogXY0jxx~gCqFAEF1CvLby~otdn-G0iv3UMWSCxSJLPruzLaSgcqaAHhlzLI9JLIpoflD~nT9yLX9kOc-oW5efDiH-myPFvFL3hq4KgjHNUqEmj1c9aaI1AHbSs4x6kaB167bFGWe0kEFB6D6Qg3Ce5dqt4Yz4UnmHnHgs6L05y0t9F8lt5tR3KHZiwZeRexwV6FCOjPQ3OPkH9H8jEgo8BiCEfp4Lyq4afIiYWejPWHZBXBZ5BUzVoxZNseyw__&amp;app=waterfox.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1"></script><script type="text/javascript" nonce="9e783dc0b1db4af0b58862b7c18" src="//local.adguard.org?ts=1756521050723&amp;name=Bypass%20Paywalls%20Clean%20-%20en&amp;type=user-script"></script><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!--
+        Upgrade Mermaid to a more recent version and load the dedicated mind‑map module.
+        Mind maps are considered an external diagram type and require explicit loading of the
+        mermaid‑mindmap plugin. Using version 11 provides access to the latest parser
+        improvements and bug fixes. The plugin script registers itself with Mermaid so
+        diagrams render correctly without additional code. If you modify these URLs in
+        future updates, ensure that the mind‑map module still loads after Mermaid.
+    -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mermaid-js/mermaid-mindmap/dist/mermaid-mindmap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked@9.1.2/marked.min.js"></script>
+    <!-- Include html2canvas for exporting diagrams as images. This library may not load offline; image export will be unavailable without it. -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --success-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --warning-gradient: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            --sidebar-bg: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            background: var(--sidebar-bg);
+            min-height: 100vh;
+            width: 250px;
+            position: fixed;
+            left: 0;
+            top: 0;
+            z-index: 1000;
+            padding: 20px 0;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+        }
+
+        .sidebar .brand {
+            color: white;
+            text-align: center;
+            padding: 0 20px 30px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            margin-bottom: 30px;
+        }
+
+        .sidebar .brand h4 {
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .sidebar .nav-item {
+            margin: 5px 15px;
+        }
+
+        .sidebar .nav-link {
+            color: rgba(255,255,255,0.8);
+            padding: 12px 20px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Sidebar nav link hover state -- don't hide links/content */
+        .sidebar .nav-link:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        /* Remove unintended .side .content-section rule from previous version */
+
+        .content-section.active {
+            display: block !important;
+        }
+
+        .nav-link.active {         background: rgba(255,255,255,0.2);
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .main-content {
+            margin-left: 250px;
+            padding: 30px;
+            /* Allow the container to shrink based on its content so sections start at the top
+               without leaving unused blank space. Removing min-height prevents the layout
+               from reserving the full viewport height when switching sections. */
+            min-height: auto;
+            /* Add extra bottom padding so action rows don’t sit flush against the OS taskbar on desktop */
+            padding-bottom: 120px;
+        }
+
+        .content-section {
+            display: none;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            /* Provide breathing room at the bottom of each section to prevent controls from being too close to the taskbar */
+            padding-bottom: 120px;
+        }
+
+        /* Collapse behaviour: when the body has sidebar-collapsed class, hide the sidebar off-screen
+           and reset the main content margin. On small screens (below md), we collapse by default to save space. */
+        body.sidebar-collapsed .sidebar {
+            /* When the sidebar is collapsed, override any existing transform (including !important declarations) */
+            transform: translateX(-100%) !important;
+        }
+        body.sidebar-collapsed .main-content {
+            margin-left: 0 !important;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        .section-header {
+            /*
+             * The section headers previously used a large negative margin
+             * (e.g. -30px on the left and right) to extend them beyond the
+             * main content container. This caused the headers to overlap
+             * with the sidebar and be partially hidden behind it.
+             * To ensure the headers align cleanly with the main content
+             * and avoid clipping, we remove the negative margins and
+             * instead rely on padding and full‑width layout.
+             */
+            background: var(--primary-gradient);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 10px;
+            /* Remove negative margins; set only a bottom margin for spacing */
+            margin: 0 0 30px 0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .btn-gradient {
+            background: var(--primary-gradient);
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-gradient:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            color: white;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left: 4px solid #667eea;
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .chat-container {
+            height: 400px;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            overflow-y: auto;
+            padding: 20px;
+            background: #f8f9fa;
+            margin-bottom: 20px;
+        }
+
+        .message {
+            margin-bottom: 15px;
+            padding: 10px 15px;
+            border-radius: 10px;
+            max-width: 80%;
+        }
+
+        .message.user {
+            background: var(--primary-gradient);
+            color: white;
+            margin-left: auto;
+        }
+
+        .message.assistant {
+            background: white;
+            border: 1px solid #e0e0e0;
+        }
+
+        .timer-display {
+            font-size: 3rem;
+            font-weight: bold;
+            text-align: center;
+            color: #667eea;
+            margin: 30px 0;
+        }
+
+        .idea-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .form-control, .form-select {
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+            padding: 12px 15px;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        }
+
+        .mermaid {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .markdown-content {
+            line-height: 1.6;
+        }
+
+        .markdown-content h1, .markdown-content h2, .markdown-content h3 {
+            color: #333;
+            margin-top: 20px;
+        }
+
+        .markdown-content code {
+            background: #f8f9fa;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .markdown-content pre {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+
+        .markdown-content blockquote {
+            border-left: 4px solid #667eea;
+            padding-left: 15px;
+            margin: 15px 0;
+            color: #666;
+        }
+
+        .achievement-badge {
+            display: inline-block;
+            background: var(--warning-gradient);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 25px;
+            margin: 8px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .achievement-badge:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .achievement-badge.ai-suggested {
+            background: var(--success-gradient);
+        }
+
+        .stats-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .stats-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .stats-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .insight-card {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .productivity-score {
+            font-size: 3rem;
+            font-weight: bold;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        @media (max-width: 768px) {
+            /* On small screens we collapse the sidebar by default; the collapsed state is controlled via the
+               'sidebar-collapsed' class on the body. We remove the margin from main-content to allow it to span full width. */
+            .main-content {
+                margin-left: 0;
+                padding: 20px;
+            }
+        }
+
+        /* AI Popup Styles */
+        .ai-popup {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1050;
+            max-width: 350px;
+            animation: slideInUp 0.3s ease;
+        }
+
+        .ai-popup-content {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border: 2px solid var(--primary-color);
+        }
+
+        .ai-popup-header {
+            background: var(--primary-gradient);
+            color: white;
+            padding: 15px;
+            border-radius: 13px 13px 0 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .ai-popup-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        .ai-popup-body {
+            padding: 15px;
+        }
+
+        .ai-popup-actions {
+            margin-top: 10px;
+            display: flex;
+            gap: 10px;
+        }
+
+        @keyframes slideInUp {
+            from {
+                transform: translateY(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Habit Tracker Styles */
+        .habit-item {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-left: 4px solid var(--primary-color);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .habit-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+
+        .habit-item.positive {
+            border-left-color: var(--success-color);
+        }
+
+        .habit-item.breaking {
+            border-left-color: var(--warning-color);
+        }
+
+        .habit-streak {
+            background: var(--success-gradient);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .habit-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        /* Style for completed tasks in project lists */
+        .completed-task span {
+            text-decoration: line-through;
+            opacity: 0.7;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+
+            .sidebar.show {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .ai-popup {
+                right: 10px;
+                bottom: 10px;
+                max-width: calc(100vw - 20px);
+            }
+        }
+
+        /* On larger screens, keep the sidebar visible and push the content instead of overlaying it */
+        @media (min-width: 769px) {
+            .sidebar {
+                transform: none !important;
+                /* Ensure the sidebar doesn't shift left when toggled; on desktop it stays fixed and pushes content */
+                margin-left: 0 !important;
+                left: 0;
+            }
+            .main-content {
+                margin-left: 250px !important;
+                /* Add generous bottom padding on desktop to avoid
+                   overlapping OS taskbars or browser chrome */
+                padding-bottom: 120px;
+            }
+            /* Hide any mobile bottom-sheet handles on desktop. These classes
+               are sometimes used by UI libraries for bottom sheets. */
+            .drag-handle, .bottom-sheet-handle, .handle, .sheet-handle, .bottom-handle {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar toggle button for collapsing the sidebar on smaller screens and optionally on desktop -->
+    <button id="sidebar-toggle" class="position-fixed" style="top: 15px; left: 15px; z-index: 1101; width: 40px; height: 40px; border-radius: 50%; background: rgba(255, 255, 255, 0.9); color: var(--primary-color); border: none; display: flex; align-items: center; justify-content: center;" aria-label="Toggle navigation">
+        <i class="fas fa-bars"></i>
+    </button>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="brand">
+            <i class="fas fa-brain fa-2x mb-2"></i>
+            <h4>AI Productivity Hub</h4>
+            <small>Version 7 - AI Assistant + Habit Tracker</small>
+        </div>
+        
+        <nav class="nav flex-column">
+            <div class="nav-item">
+                <a class="nav-link active" href="#" data-section="dashboard" aria-label="Dashboard">
+                    <i class="fas fa-tachometer-alt" aria-hidden="true"></i> Dashboard
+                </a>
+            </div>
+            <div class="nav-item">
+                <a class="nav-link" href="#" data-section="projects" aria-label="Projects">
+                    <i class="fas fa-folder" aria-hidden="true"></i> Projects
+                </a>
+            </div>
+            <div class="nav-item">
+                <a class="nav-link" href="#" data-section="ai-assistant" aria-label="AI Assistant">
+                    <i class="fas fa-robot" aria-hidden="true"></i> AI Assistant
+                </a>
+            </div>
+            <div class="nav-item">
+                <a class="nav-link" href="#" data-section="focus-timer" aria-label="Focus Timer">
+                    <i class="fas fa-clock" aria-hidden="true"></i> Focus Timer
+                </a>
+            </div>
+            <div class="nav-item">
+                <a class="nav-link" href="#" data-section="ideas" aria-label="Ideas">
+                    <i class="fas fa-lightbulb" aria-hidden="true"></i> Ideas
+                </a>
+            </div>
+            <div class="nav-item">
+                <a class="nav-link" href="#" data-section="mind-maps" aria-label="Mind Maps">
+                    <i class="fas fa-project-diagram" aria-hidden="true"></i> Mind Maps
+                </a>
+            </div>
+            <div class="nav-item">
+                <a class="nav-link" href="#" data-section="achievements" aria-label="AI Achievements">
+                    <i class="fas fa-trophy" aria-hidden="true"></i> AI Achievements
+                </a>
+            </div>
+            <div class="nav-item">
+                <a class="nav-link" href="#" data-section="habit-tracker" aria-label="Habit Tracker">
+                    <i class="fas fa-calendar-check" aria-hidden="true"></i> Habit Tracker
+                </a>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Dashboard Section -->
+        <div id="dashboard" class="content-section active">
+            <div class="section-header">
+                <i class="fas fa-tachometer-alt fa-2x"></i>
+                <div>
+                    <h3>AI Productivity Dashboard</h3>
+                    <p class="mb-0">Your intelligent productivity overview with AI insights</p>
+                </div>
+            </div>
+
+            <div class="row mb-4">
+                <div class="col-md-3">
+                    <div class="stats-card">
+                        <div class="stats-number" id="total-projects">0</div>
+                        <div>Active Projects</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stats-card">
+                        <div class="stats-number" id="total-tasks">0</div>
+                        <div>Total Tasks</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stats-card">
+                        <div class="stats-number" id="total-ideas">0</div>
+                        <div>Generated Ideas</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stats-card">
+                        <div class="stats-number" id="focus-sessions">0</div>
+                        <div>Focus Sessions</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <div class="stats-card">
+                        <div class="productivity-score" id="productivity-score">0</div>
+                        <div>AI Productivity Score</div>
+                        <small class="text-muted">Based on your actual work patterns</small>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="stats-card">
+                        <div class="stats-number" id="current-streak">0</div>
+                        <div>Current Streak (Days)</div>
+                        <small class="text-muted">Consecutive days of productivity</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Quick Actions</h5>
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-gradient" onclick="showSection('projects')" aria-label="New Project">
+                            <i class="fas fa-plus" aria-hidden="true"></i> New Project
+                        </button>
+                        <button class="btn btn-gradient" onclick="showSection('focus-timer')">
+                            <i class="fas fa-play"></i> Start Focus Session
+                        </button>
+                        <button class="btn btn-gradient" onclick="showSection('ai-assistant')">
+                            <i class="fas fa-robot"></i> AI Assistant
+                        </button>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <h5>AI Insights</h5>
+                    <div id="dashboard-insights">
+                        <p class="text-muted">AI insights will appear here as you use the application.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Projects Section -->
+        <div id="projects" class="content-section">
+            <div class="section-header">
+                <i class="fas fa-folder fa-2x"></i>
+                <div>
+                    <h3>Project Management</h3>
+                    <p class="mb-0">Create and manage your projects with AI tracking</p>
+                </div>
+                <div class="ms-auto">
+                    <button class="btn btn-light" onclick="showCreateProjectModal()" aria-label="Create New Project">
+                        <i class="fas fa-plus" aria-hidden="true"></i> New Project
+                    </button>
+                </div>
+            </div>
+
+            <!-- Search bar for filtering projects by name -->
+            <div class="mb-3 mt-2">
+                <input type="text" class="form-control" id="project-search" placeholder="Search projects..." oninput="loadProjects()" aria-label="Search projects">
+            </div>
+
+            <div id="projects-container">
+                <p class="text-muted">No projects yet. Create your first project to get started!</p>
+            </div>
+        </div>
+
+        <!-- AI Assistant Section -->
+        <div id="ai-assistant" class="content-section">
+            <div class="section-header">
+                <i class="fas fa-robot fa-2x"></i>
+                <div>
+                    <h3>AI Assistant with Markdown Support</h3>
+                    <p class="mb-0">Get AI-powered assistance with rich formatting</p>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Project Context (Optional)</label>
+                <select class="form-select" id="ai-project-context">
+                    <option value="">General Assistant (No Project Context)</option>
+                </select>
+                <small class="text-muted">Select a project to get context-aware AI assistance specific to that project's goals, tasks, and progress.</small>
+            </div>
+
+            <div class="chat-container" id="chat-container">
+                <div class="message assistant">
+                    <strong>AI Assistant:</strong> 
+                    <div class="markdown-content">
+                        Hello! I'm your enhanced AI productivity assistant with **markdown support**. I can help you with:
+                        
+                        - 📊 Project management and planning
+                        - 💡 Creative idea generation
+                        - 🎯 Task prioritization and organization
+                        - 📈 Productivity analysis and insights
+                        - 🗺️ Mind mapping and visualization
+                        
+                        I understand voice commands and provide project-specific assistance. How can I help you today?
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <input type="text" class="form-control" id="chat-input" placeholder="Ask me anything about your productivity...">
+                <button class="btn btn-gradient" onclick="sendMessage()">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+                <button class="btn btn-outline-secondary" onclick="startVoiceInput('chat')">
+                    <i class="fas fa-microphone"></i>
+                </button>
+            </div>
+
+            <div class="mt-2">
+                <small class="text-muted">
+                    💡 Try: "Create tasks for my project", "Analyze my productivity", "Generate ideas for marketing"
+                </small>
+            </div>
+        </div>
+
+        <!-- Focus Timer Section -->
+        <div id="focus-timer" class="content-section">
+            <div class="section-header">
+                <i class="fas fa-clock fa-2x"></i>
+                <div>
+                    <h3>AI-Tracked Focus Timer</h3>
+                    <p class="mb-0">Pomodoro technique with intelligent achievement tracking</p>
+                </div>
+                <div class="ms-auto">
+                    <button class="btn btn-light" onclick="showTimerSettings()">
+                        <i class="fas fa-cog"></i> Settings
+                    </button>
+                </div>
+            </div>
+
+            <div class="row mb-4">
+                <div class="col-md-8">
+                    <div class="text-center">
+                        <div class="timer-display" id="timer-display">25:00</div>
+                        
+                        <div class="mb-4">
+                            <button class="btn btn-gradient me-2" id="timer-start" onclick="startTimer()">
+                                <i class="fas fa-play"></i> Start
+                            </button>
+                            <button class="btn btn-gradient me-2" id="timer-pause" onclick="pauseTimer()" disabled>
+                                <i class="fas fa-pause"></i> Pause
+                            </button>
+                            <button class="btn btn-danger" onclick="resetTimer()">
+                                <i class="fas fa-stop"></i> Reset
+                            </button>
+                        </div>
+                    </div> <!-- close text-center -->
+                </div> <!-- close col-md-8 -->
+                <div class="col-md-4">
+                    <div class="stats-card">
+                        <h6>Current Session</h6>
+                        <div class="mb-2">
+                            <strong>Type:</strong> <span id="session-type">Work</span>
+                        </div>
+                        <div class="mb-2">
+                            <strong>Duration:</strong> <span id="session-duration">25 min</span>
+                        </div>
+                        <div class="mb-2">
+                            <strong>Sound:</strong> <span id="sound-status">On</span>
+                        </div>
+                        <div class="progress mb-2">
+                            <div class="progress-bar" id="timer-progress" style="width: 0%"></div>
+                        </div>
+                        <small class="text-muted">Session progress</small>
+                    </div>
+                </div>
+            </div>
+
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="stats-card">
+                            <div class="stats-number" id="sessions-today">0</div>
+                            <div>Sessions Today</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="stats-card">
+                            <div class="stats-number" id="total-focus-time">0</div>
+                            <div>Total Focus Time (min)</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="stats-card">
+                            <div class="stats-number" id="timer-streak">0</div>
+                            <div>Focus Streak</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- End of previous sections -->
+        <!-- Additional sections will continue within the same main content wrapper -->
+
+        <!-- Ideas Section -->
+        <div id="ideas" class="content-section">
+            <div class="section-header">
+                <i class="fas fa-lightbulb fa-2x"></i>
+                <div>
+                    <h3>AI-Powered Ideas Generator</h3>
+                    <p class="mb-0">Generate creative ideas with markdown formatting</p>
+                </div>
+            </div>
+
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <label class="form-label">Project Context (Optional)</label>
+                    <select class="form-select" id="ideas-project-context">
+                        <option value="">General Ideas (No Project Context)</option>
+                    </select>
+                    <small class="text-muted">Select a project to generate ideas specific to that project's goals, challenges, and context.</small>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Category</label>
+                    <select class="form-select" id="ideas-category">
+                        <option value="general">General</option>
+                        <option value="business">Business</option>
+                        <option value="creative">Creative</option>
+                        <option value="technical">Technical</option>
+                        <option value="marketing">Marketing</option>
+                        <option value="productivity">Productivity</option>
+                        <option value="innovation">Innovation</option>
+                        <option value="problem-solving">Problem Solving</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="row mb-4">
+                <div class="col-md-8">
+                    <label class="form-label">What kind of ideas do you need?</label>
+                    <textarea class="form-control" id="ideas-prompt" rows="3" placeholder="Describe what you're looking for ideas about..."></textarea>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Number of Ideas</label>
+                    <select class="form-select" id="ideas-count">
+                        <option value="3">3 ideas</option>
+                        <option value="5" selected>5 ideas</option>
+                        <option value="10">10 ideas</option>
+                        <option value="15">15 ideas</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Action buttons for idea generation and voice input placed in their own row -->
+            <div class="row g-3 mb-4 align-items-stretch">
+                <!-- Generate button: occupies two-thirds of the row on large screens, half on medium, full width on mobile -->
+                <div class="col-lg-8 col-md-8 col-12">
+                    <button id="generate-ideas-btn" class="btn btn-gradient w-100 mb-2 mb-md-0" onclick="generateIdeas()" aria-label="Generate Ideas">
+                        <i class="fas fa-magic" aria-hidden="true"></i> Generate Ideas
+                    </button>
+                </div>
+                <!-- Voice input button: occupies the remaining third on large screens and stacks below on smaller widths -->
+                <div class="col-lg-4 col-md-4 col-12">
+                    <button class="btn btn-outline-secondary w-100" onclick="startVoiceInput('ideas')" aria-label="Voice Input">
+                        <i class="fas fa-microphone" aria-hidden="true"></i> Voice Input
+                    </button>
+                </div>
+            </div>
+
+            <!-- Container for generated and saved ideas -->
+            <div id="ideas-results" class="mt-4">
+                <!-- Generated ideas list (hidden until ideas are generated) -->
+                <div id="generated-ideas-container" style="display: none;">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5>Generated Ideas</h5>
+                        <button class="btn btn-success" onclick="saveGeneratedIdeas()" aria-label="Save All Ideas">
+                            <i class="fas fa-save" aria-hidden="true"></i> Save All Ideas
+                        </button>
+                    </div>
+                    <div id="generated-ideas-list"></div>
+                </div>
+
+                <!-- Saved ideas list -->
+                <div id="saved-ideas-container" class="mt-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5>Saved Ideas</h5>
+                        <button class="btn btn-outline-secondary" onclick="clearAllIdeas()" aria-label="Clear All Ideas">
+                            <i class="fas fa-trash" aria-hidden="true"></i> Clear All
+                        </button>
+                    </div>
+                    <div id="saved-ideas-list">
+                        <p class="text-muted">No saved ideas yet. Generate and save some ideas!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Close ideas section container -->
+        </div>
+
+        <!-- Mind Maps Section -->
+        <div id="mind-maps" class="content-section">
+            <div class="section-header">
+                <i class="fas fa-project-diagram fa-2x"></i>
+                <div>
+                    <h3>AI Mind Maps & Diagrams</h3>
+                    <p class="mb-0">Create visual representations with Mermaid.js</p>
+                </div>
+            </div>
+
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <label class="form-label">Project Context (Optional)</label>
+                    <select class="form-select" id="mindmap-project-context">
+                        <option value="">General Mind Map (No Project Context)</option>
+                    </select>
+                    <small class="text-muted">Select a project to create mind maps based on that project's data, tasks, and objectives.</small>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Diagram Type</label>
+                    <select class="form-select" id="mindmap-type">
+                        <option value="mindmap">Mind Map</option>
+                        <option value="flowchart">Flowchart</option>
+                        <option value="graph">Graph</option>
+                        <option value="gitgraph">Git Graph</option>
+                        <option value="gantt">Gantt Chart</option>
+                        <option value="pie">Pie Chart</option>
+                        <option value="journey">User Journey</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">Describe your mind map concept</label>
+                <textarea class="form-control" id="mindmap-prompt" rows="3" placeholder="What would you like to visualize in your mind map?"></textarea>
+            </div>
+
+            <!-- Action buttons for mind map generation and voice input placed in their own row -->
+            <div class="row g-3 mb-4 align-items-stretch">
+                <!-- Create Diagram button: occupies two-thirds of the row on large screens, half on medium, full width on mobile -->
+                <div class="col-lg-8 col-md-8 col-12">
+                    <button class="btn btn-gradient w-100 mb-2 mb-md-0" onclick="createMindMap()" aria-label="Create Diagram">
+                        <i class="fas fa-project-diagram" aria-hidden="true"></i> Create Diagram
+                    </button>
+                </div>
+                <!-- Voice input button: occupies the remaining third on large screens and stacks below on smaller widths -->
+                <div class="col-lg-4 col-md-4 col-12">
+                    <button class="btn btn-outline-secondary w-100" onclick="startVoiceInput('mindmap')" aria-label="Voice Input">
+                        <i class="fas fa-microphone" aria-hidden="true"></i> Voice Input
+                    </button>
+                </div>
+            </div>
+
+            <div id="mindmap-container">
+                <p class="text-muted">No mind maps created yet. Generate your first diagram above!</p>
+            </div>
+
+        <!-- Export buttons for mind map -->
+        <div id="mindmap-export-buttons" class="d-flex justify-content-end mt-3" style="display:none;">
+            <button class="btn btn-outline-secondary me-2" onclick="exportMindMapImage()" aria-label="Export Mind Map as Image">
+                <i class="fas fa-file-image" aria-hidden="true"></i> Export as Image
+            </button>
+            <button class="btn btn-outline-secondary" onclick="printMindMap()" aria-label="Print Mind Map as PDF">
+                <i class="fas fa-print" aria-hidden="true"></i> Print Diagram
+            </button>
+        </div>
+
+        <!-- Refresh button for mind map: appears after a diagram is generated or an error occurs -->
+        <div id="mindmap-refresh-buttons" class="d-flex justify-content-end mt-3" style="display:none;">
+            <button class="btn btn-outline-secondary" onclick="refreshMindMap()" aria-label="Refresh Diagram">
+                <i class="fas fa-sync" aria-hidden="true"></i> Refresh Diagram
+            </button>
+        </div>
+        </div>
+
+        <!-- AI Achievements Section -->
+        <div id="achievements" class="content-section">
+            <div class="section-header">
+                <i class="fas fa-trophy fa-2x"></i>
+                <div>
+                    <h3>AI Achievements & Gamification</h3>
+                    <p class="mb-0">Intelligent achievements based on your actual work patterns</p>
+                </div>
+            </div>
+
+            <div class="row mb-4">
+                <div class="col-md-4">
+                    <div class="stats-card">
+                        <div class="stats-number" id="total-achievements">0</div>
+                        <div>Total Achievements</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stats-card">
+                        <div class="productivity-score" id="achievement-productivity-score">0</div>
+                        <div>AI Productivity Score</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stats-card">
+                        <div class="stats-number" id="achievement-streak">0</div>
+                        <div>Achievement Streak</div>
+                    </div>
+                </div>
+            </div>
+
+            <h5>🏆 Your Achievements</h5>
+            <div id="achievements-container">
+                <p class="text-muted">Complete tasks and projects to unlock AI-powered achievements! The AI analyzes your work patterns and awards achievements based on your actual productivity.</p>
+            </div>
+
+            <h5 class="mt-4">🤖 AI Productivity Insights</h5>
+            <div id="ai-insights-container">
+                <p class="text-muted">AI insights will appear here as you use the application and complete projects.</p>
+            </div>
+        </div>
+
+    <!-- Habit Tracker Section -->
+    <div id="habit-tracker" class="content-section">
+        <div class="section-header">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h2><i class="fas fa-calendar-check"></i> AI-Powered Habit Tracker</h2>
+                    <p class="text-muted">Track habits, get AI insights, and receive intelligent reminders</p>
+                </div>
+                <button class="btn btn-gradient" onclick="openAddHabitModal()" aria-label="Add Habit">
+                    <i class="fas fa-plus" aria-hidden="true"></i> Add Habit
+                </button>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="stats-card">
+                    <div class="stats-number" id="total-habits">0</div>
+                    <div>Total Habits</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stats-card">
+                    <div class="stats-number" id="active-streaks">0</div>
+                    <div>Active Streaks</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stats-card">
+                    <div class="stats-number" id="completed-today">0</div>
+                    <div>Completed Today</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stats-card">
+                    <div class="stats-number" id="ai-suggestions">0</div>
+                    <div>AI Suggestions</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5>Your Habits</h5>
+                        <div>
+                            <button class="btn btn-sm btn-outline-primary" onclick="filterHabits('all')">All</button>
+                            <button class="btn btn-sm btn-outline-success" onclick="filterHabits('positive')">Positive</button>
+                            <button class="btn btn-sm btn-outline-warning" onclick="filterHabits('breaking')">Breaking</button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div id="habits-container">
+                            <p class="text-muted text-center">No habits tracked yet. Add your first habit to get started with AI-powered insights!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>🤖 AI Habit Coach</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="ai-habit-suggestions">
+                            <p class="text-muted">AI suggestions will appear here based on your habit patterns and progress.</p>
+                        </div>
+                        <button class="btn btn-gradient btn-sm w-100 mt-3" onclick="getAIHabitAdvice()">
+                            <i class="fas fa-brain"></i> Get AI Advice
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="card mt-3">
+                    <div class="card-header">
+                        <h5>📊 Today's Progress</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="daily-progress">
+                            <p class="text-muted">Add habits to see your daily progress.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    </div>
+    <!-- End of main content wrapper -->
+
+    <!-- Create Project Modal -->
+    <div class="modal fade" id="createProjectModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Create New Project</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="project-form">
+                        <div class="mb-3">
+                            <label class="form-label">Project Name</label>
+                            <input type="text" class="form-control" id="project-name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Category</label>
+                            <select class="form-select" id="project-category">
+                                <option value="general">General</option>
+                                <option value="business">Business</option>
+                                <option value="personal">Personal</option>
+                                <option value="creative">Creative</option>
+                                <option value="technical">Technical</option>
+                                <option value="research">Research</option>
+                                <option value="marketing">Marketing</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Description (Markdown supported)</label>
+                            <textarea class="form-control" id="project-description" rows="3" placeholder="Use **bold**, *italic*, and other markdown formatting..."></textarea>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label class="form-label">Priority</label>
+                                <select class="form-select" id="project-priority">
+                                    <option value="low">Low</option>
+                                    <option value="medium" selected>Medium</option>
+                                    <option value="high">High</option>
+                                    <option value="critical">Critical</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Due Date</label>
+                                <input type="date" class="form-control" id="project-due-date">
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-gradient" onclick="createProject()">Create Project</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Task Management Modal -->
+    <div class="modal fade" id="taskModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Add Task</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="task-form">
+                        <input type="hidden" id="task-project-id">
+                        <div class="mb-3">
+                            <label class="form-label">Task Title</label>
+                            <input type="text" class="form-control" id="task-title" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea class="form-control" id="task-description" rows="3"></textarea>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label class="form-label">Priority</label>
+                                <select class="form-select" id="task-priority">
+                                    <option value="low">Low</option>
+                                    <option value="medium" selected>Medium</option>
+                                    <option value="high">High</option>
+                                    <option value="critical">Critical</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Due Date</label>
+                                <input type="date" class="form-control" id="task-due-date">
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-gradient" onclick="saveTask()">Add Task</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Timer Settings Modal -->
+    <div class="modal fade" id="timerSettingsModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Timer Settings</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="timer-settings-form">
+                        <div class="mb-3">
+                            <label class="form-label">Work Session Duration</label>
+                            <select class="form-select" id="work-duration">
+                                <option value="15">15 minutes</option>
+                                <option value="25" selected>25 minutes (Pomodoro)</option>
+                                <option value="30">30 minutes</option>
+                                <option value="45">45 minutes</option>
+                                <option value="60">60 minutes</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Short Break Duration</label>
+                            <select class="form-select" id="short-break-duration">
+                                <option value="3">3 minutes</option>
+                                <option value="5" selected>5 minutes</option>
+                                <option value="10">10 minutes</option>
+                                <option value="15">15 minutes</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Long Break Duration</label>
+                            <select class="form-select" id="long-break-duration">
+                                <option value="15">15 minutes</option>
+                                <option value="20">20 minutes</option>
+                                <option value="30" selected>30 minutes</option>
+                                <option value="45">45 minutes</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Sessions Before Long Break</label>
+                            <select class="form-select" id="sessions-before-long-break">
+                                <option value="2">2 sessions</option>
+                                <option value="3">3 sessions</option>
+                                <option value="4" selected>4 sessions</option>
+                                <option value="5">5 sessions</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="sound-notifications" checked>
+                                <label class="form-check-label" for="sound-notifications">
+                                    Sound Notifications
+                                </label>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="auto-start-breaks">
+                                <label class="form-check-label" for="auto-start-breaks">
+                                    Auto-start Breaks
+                                </label>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="auto-start-work">
+                                <label class="form-check-label" for="auto-start-work">
+                                    Auto-start Work Sessions
+                                </label>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-gradient" onclick="saveTimerSettings()">Save Settings</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Habit Modal -->
+    <div class="modal fade" id="addHabitModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Add New Habit</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="habit-form">
+                        <div class="mb-3">
+                            <label class="form-label">Habit Name</label>
+                            <input type="text" class="form-control" id="habit-name" placeholder="e.g., Drink 8 glasses of water">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Habit Type</label>
+                            <select class="form-select" id="habit-type">
+                                <option value="positive">Positive Habit (Build)</option>
+                                <option value="breaking">Bad Habit (Break)</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Category</label>
+                            <select class="form-select" id="habit-category">
+                                <option value="health">Health & Fitness</option>
+                                <option value="productivity">Productivity</option>
+                                <option value="learning">Learning & Growth</option>
+                                <option value="social">Social & Relationships</option>
+                                <option value="mindfulness">Mindfulness & Mental Health</option>
+                                <option value="finance">Finance</option>
+                                <option value="creativity">Creativity</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Description & Context</label>
+                            <textarea class="form-control" id="habit-description" rows="3" placeholder="Describe your habit, why it's important to you, and any specific details that would help AI provide better suggestions..."></textarea>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label class="form-label">Target Frequency</label>
+                                <select class="form-select" id="habit-frequency">
+                                    <option value="daily">Daily</option>
+                                    <option value="weekly">Weekly</option>
+                                    <option value="custom">Custom</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Reminder Time</label>
+                                <input type="time" class="form-control" id="habit-reminder-time">
+                            </div>
+                        </div>
+                        <div class="mb-3 mt-3">
+                            <label class="form-label">AI Coaching Preferences</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="ai-reminders" checked>
+                                <label class="form-check-label" for="ai-reminders">
+                                    Enable AI reminders and suggestions
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="ai-motivation" checked>
+                                <label class="form-check-label" for="ai-motivation">
+                                    Receive motivational messages
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="ai-analysis">
+                                <label class="form-check-label" for="ai-analysis">
+                                    Get pattern analysis and insights
+                                </label>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-gradient" onclick="saveHabit()">Add Habit</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Background Assistant Notification -->
+    <div id="ai-assistant-popup" class="ai-popup" style="display: none;">
+        <div class="ai-popup-content">
+            <div class="ai-popup-header">
+                <i class="fas fa-robot"></i>
+                <span>AI Assistant</span>
+                <button class="ai-popup-close" onclick="closeAIPopup()">&times;</button>
+            </div>
+            <div class="ai-popup-body">
+                <p id="ai-popup-message">AI suggestion will appear here...</p>
+                <div class="ai-popup-actions">
+                    <button class="btn btn-sm btn-gradient" onclick="acceptAISuggestion()">Accept</button>
+                    <button class="btn btn-sm btn-outline-secondary" onclick="dismissAISuggestion()">Dismiss</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Initialize Mermaid
+        mermaid.initialize({ startOnLoad: true, theme: 'default' });
+
+        // AI Achievements System Integration
+        let aiAchievements;
+
+    </script>
+    <script>
+        // Global Navigation Function - Clean and Efficient
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+                section.style.display = 'none';
+            });
+            
+            // Show target section
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.classList.add('active');
+                targetSection.style.display = 'block';
+                // Scroll the newly-activated section into view. We use scrollIntoView
+                // on the section itself to ensure it aligns with the top of the
+                // viewport, regardless of how far down the page was previously scrolled.
+                // As a fallback for browsers that may not support scrollIntoView with
+                // block: 'start', we also reset the document's scroll positions.
+                try {
+                    targetSection.scrollIntoView({ behavior: 'auto', block: 'start' });
+                } catch (e) {
+                    // Fallback: scroll the document to the top
+                    document.documentElement.scrollTop = 0;
+                    document.body.scrollTop = 0;
+                }
+            }
+            
+            // Update navigation active state
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            const navLink = document.querySelector(`[data-section="${sectionId}"]`);
+            if (navLink) {
+                navLink.classList.add('active');
+            }
+
+            // Ensure the newly activated section is visible at the top of the viewport.
+            // Without resetting the scroll position, navigating to a new section can
+            // leave the user stuck mid-page (e.g. after scrolling down in the Ideas
+            // section, the Mind Maps header would appear halfway down with a large
+            // blank area above it). Resetting the scroll positions on both the
+            // window and the main content container fixes the layout and alignment.
+            // Reset both the document and main content scroll positions. This ensures
+            // the newly displayed section starts at the top of the viewport. Without
+            // this, navigating from a long page like Ideas to Mind Maps could leave
+            // the user scrolled halfway down with empty space above.
+            window.scrollTo(0, 0);
+            const mainContent = document.querySelector('.main-content');
+            if (mainContent) {
+                mainContent.scrollTop = 0;
+            }
+
+            // Scroll the target section into view to ensure the header is visible.
+            if (targetSection) {
+                targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        // Make it globally accessible
+        window.showSection = showSection;
+
+        // Application State
+        let appState = {
+            projects: JSON.parse(localStorage.getItem('projects') || '[]'),
+            ideas: JSON.parse(localStorage.getItem('ideas') || '[]'),
+            // Query used for filtering projects by name in the search bar
+            filterQuery: '',
+            timerState: { 
+                isRunning: false, 
+                timeLeft: 25 * 60, 
+                interval: null,
+                sessionType: 'work',
+                sessionCount: 0,
+                totalTime: 25 * 60
+            },
+            timerSettings: JSON.parse(localStorage.getItem('timerSettings') || JSON.stringify({
+                workDuration: 25,
+                shortBreakDuration: 5,
+                longBreakDuration: 30,
+                sessionsBeforeLongBreak: 4,
+                soundNotifications: true,
+                autoStartBreaks: false,
+                autoStartWork: false
+            }))
+        };
+
+        // API Configuration
+        const API_CONFIG = {
+            endpoint: 'https://ominisender.com/wp-json/azurechat/v1/completions',
+            maxTokens: 16384
+        };
+
+        /**
+         * Generic function to call the remote AI endpoint. In the offline
+         * environment used for this application, network requests to the
+         * configured endpoint may fail. This helper attempts to make the
+         * request and gracefully handles any errors by returning a
+         * placeholder message. Consumers of this function should expect
+         * either a response from the AI or a fallback string.
+         *
+         * @param {string} prompt - The prompt to send to the AI service.
+         * @returns {Promise<string>} - The content of the AI response or a fallback message.
+         */
+        async function callAI(prompt) {
+            try {
+                const response = await fetch(API_CONFIG.endpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        messages: [{ role: 'user', content: prompt }],
+                        max_tokens: API_CONFIG.maxTokens
+                    })
+                });
+                const data = await response.json();
+                return data.choices?.[0]?.message?.content || '';
+            } catch (error) {
+                // When offline or an error occurs, provide a helpful fallback message.
+                return 'The AI service is unavailable in offline mode. Please try again later or connect to the internet.';
+            }
+        }
+
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize timer displays and saved data
+            updateTimerDisplay();
+            updateTimerDisplayTime();
+            updateSessionTypeDisplay();
+            displaySavedIdeas();
+
+            // Initialize AI Achievements before any dashboard updates
+            // Call the initializer to define the class and instantiate the system.
+            initializeAIAchievements();
+
+            // Initialize event listeners and state
+            initializeApp();
+
+            // Show dashboard by default
+            showSection('dashboard');
+
+            // Now that achievements are ready, update the dashboard metrics
+            updateDashboard();
+
+            // Collapse the sidebar by default on smaller screens (below 768px). This improves mobile usability.
+            if (window.innerWidth < 768) {
+                document.body.classList.add('sidebar-collapsed');
+            }
+        });
+
+        function initializeApp() {
+            // Navigation
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const section = this.getAttribute('data-section');
+                    showSection(section);
+                });
+            });
+
+            // Sidebar toggle for collapsing/expanding the navigation. This allows the user to hide the sidebar on desktop and mobile.
+            const sidebarToggleBtn = document.getElementById('sidebar-toggle');
+            if (sidebarToggleBtn) {
+                sidebarToggleBtn.addEventListener('click', () => {
+                    document.body.classList.toggle('sidebar-collapsed');
+                });
+            }
+
+            // Chat input enter key
+            document.getElementById('chat-input').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+
+            // Load existing data
+            loadProjects();
+            loadIdeas();
+        }
+
+        function initializeAIAchievements() {
+            // Initialize AI Achievements System
+            class AIAchievementsSystem {
+                constructor() {
+                    this.achievements = JSON.parse(localStorage.getItem('ai_achievements') || '[]');
+                    this.userAnalytics = JSON.parse(localStorage.getItem('user_analytics') || '{}');
+                    this.apiConfig = API_CONFIG;
+                    this.initializeAnalytics();
+                }
+
+                initializeAnalytics() {
+                    if (!this.userAnalytics.startDate) {
+                        this.userAnalytics = {
+                            startDate: new Date().toISOString(),
+                            totalProjects: 0,
+                            completedProjects: 0,
+                            totalIdeas: 0,
+                            totalFocusTime: 0,
+                            totalSessions: 0,
+                            streakDays: 0,
+                            lastActiveDate: new Date().toISOString(),
+                            weeklyPatterns: {},
+                            productivityScore: 0,
+                            strengths: [],
+                            improvementAreas: []
+                        };
+                        this.saveAnalytics();
+                    }
+                }
+
+                updateUserActivity(activityType, data = {}) {
+                    const today = new Date().toISOString().split('T')[0];
+                    
+                    switch (activityType) {
+                        case 'project_created':
+                            this.userAnalytics.totalProjects++;
+                            this.trackDailyActivity(today, 'projects_created', 1);
+                            this.checkProjectMilestones();
+                            break;
+                            
+                        case 'ideas_generated':
+                            this.userAnalytics.totalIdeas += (data.count || 1);
+                            this.trackDailyActivity(today, 'ideas_generated', data.count || 1);
+                            this.checkCreativityAchievements();
+                            break;
+                            
+                        case 'focus_session':
+                            this.userAnalytics.totalFocusTime += (data.duration || 25);
+                            this.userAnalytics.totalSessions++;
+                            this.trackDailyActivity(today, 'focus_sessions', 1);
+                            this.checkFocusAchievements();
+                            break;
+                            
+                        case 'mindmap_created':
+                            this.trackDailyActivity(today, 'mindmaps_created', 1);
+                            this.checkVisualizationAchievements();
+                            break;
+                    }
+                    
+                    this.updateStreak();
+                    this.calculateProductivityScore();
+                    this.saveAnalytics();
+                    this.analyzePatterns();
+                }
+
+                trackDailyActivity(date, activity, count) {
+                    if (!this.userAnalytics.weeklyPatterns[date]) {
+                        this.userAnalytics.weeklyPatterns[date] = {};
+                    }
+                    
+                    if (!this.userAnalytics.weeklyPatterns[date][activity]) {
+                        this.userAnalytics.weeklyPatterns[date][activity] = 0;
+                    }
+                    
+                    this.userAnalytics.weeklyPatterns[date][activity] += count;
+                }
+
+                updateStreak() {
+                    const today = new Date().toISOString().split('T')[0];
+                    const yesterday = new Date(Date.now() - 86400000).toISOString().split('T')[0];
+                    
+                    const todayActivity = this.userAnalytics.weeklyPatterns[today];
+                    const yesterdayActivity = this.userAnalytics.weeklyPatterns[yesterday];
+                    
+                    if (todayActivity && Object.keys(todayActivity).length > 0) {
+                        if (yesterdayActivity && Object.keys(yesterdayActivity).length > 0) {
+                            this.userAnalytics.streakDays++;
+                        } else {
+                            this.userAnalytics.streakDays = 1;
+                        }
+                        this.userAnalytics.lastActiveDate = new Date().toISOString();
+                    }
+                }
+
+                calculateProductivityScore() {
+                    const weights = {
+                        projects: 15,
+                        completedProjects: 25,
+                        ideas: 5,
+                        focusTime: 0.5,
+                        sessions: 3,
+                        streak: 10
+                    };
+                    
+                    const score = Math.min(100, 
+                        (this.userAnalytics.totalProjects * weights.projects) +
+                        (this.userAnalytics.completedProjects * weights.completedProjects) +
+                        (this.userAnalytics.totalIdeas * weights.ideas) +
+                        (this.userAnalytics.totalFocusTime * weights.focusTime) +
+                        (this.userAnalytics.totalSessions * weights.sessions) +
+                        (this.userAnalytics.streakDays * weights.streak)
+                    );
+                    
+                    this.userAnalytics.productivityScore = Math.round(score);
+                }
+
+                checkProjectMilestones() {
+                    const projectCount = this.userAnalytics.totalProjects;
+                    
+                    if (projectCount === 1) {
+                        this.awardAchievement('🚀', 'Project Pioneer', 'Created your first project! Every journey begins with a single step.');
+                    } else if (projectCount === 5) {
+                        this.awardAchievement('📊', 'Project Manager', 'Created 5 projects! You\'re building a solid foundation.');
+                    } else if (projectCount === 10) {
+                        this.awardAchievement('🏗️', 'Project Architect', 'Created 10 projects! You\'re becoming a productivity powerhouse.');
+                    }
+                }
+
+                checkCreativityAchievements() {
+                    const ideaCount = this.userAnalytics.totalIdeas;
+                    
+                    if (ideaCount === 1) {
+                        this.awardAchievement('💡', 'Idea Spark', 'Generated your first AI-powered ideas! Creativity unleashed.');
+                    } else if (ideaCount === 25) {
+                        this.awardAchievement('🌟', 'Creative Genius', 'Generated 25 ideas! Your creativity knows no bounds.');
+                    } else if (ideaCount === 100) {
+                        this.awardAchievement('🧠', 'Innovation Master', 'Generated 100 ideas! You\'re an innovation powerhouse.');
+                    }
+                }
+
+                checkFocusAchievements() {
+                    const totalMinutes = this.userAnalytics.totalFocusTime;
+                    const sessions = this.userAnalytics.totalSessions;
+                    
+                    if (sessions === 1) {
+                        this.awardAchievement('⏰', 'Focus Starter', 'Completed your first focus session! The journey to mastery begins.');
+                    } else if (sessions === 10) {
+                        this.awardAchievement('🎯', 'Focus Warrior', 'Completed 10 focus sessions! Discipline is your superpower.');
+                    } else if (totalMinutes >= 500) {
+                        this.awardAchievement('🧘', 'Zen Master', 'Focused for 500+ minutes! Your concentration is legendary.');
+                    }
+                }
+
+                checkVisualizationAchievements() {
+                    const totalMindmaps = Object.values(this.userAnalytics.weeklyPatterns)
+                        .reduce((sum, day) => sum + (day.mindmaps_created || 0), 0);
+                    
+                    if (totalMindmaps === 1) {
+                        this.awardAchievement('🗺️', 'Visual Thinker', 'Created your first mind map! Visualization is powerful.');
+                    } else if (totalMindmaps === 10) {
+                        this.awardAchievement('🎨', 'Mind Map Artist', 'Created 10 mind maps! You see the big picture.');
+                    }
+                }
+
+                async analyzePatterns() {
+                    // Simplified AI analysis for demo
+                    if (this.userAnalytics.totalProjects > 0 || this.userAnalytics.totalIdeas > 0) {
+                        const insights = this.generateInsights();
+                        this.userAnalytics.aiInsights = insights;
+                        this.saveAnalytics();
+                    }
+                }
+
+                generateInsights() {
+                    const insights = [];
+                    
+                    if (this.userAnalytics.totalProjects > 0) {
+                        insights.push(`📊 You have ${this.userAnalytics.totalProjects} active project${this.userAnalytics.totalProjects > 1 ? 's' : ''}.`);
+                    }
+                    
+                    if (this.userAnalytics.totalIdeas > 0) {
+                        insights.push(`💡 You've generated ${this.userAnalytics.totalIdeas} creative idea${this.userAnalytics.totalIdeas > 1 ? 's' : ''}.`);
+                    }
+                    
+                    if (this.userAnalytics.totalFocusTime > 0) {
+                        insights.push(`⏰ You've focused for ${this.userAnalytics.totalFocusTime} minutes total.`);
+                    }
+                    
+                    if (this.userAnalytics.streakDays > 0) {
+                        insights.push(`🔥 Current streak: ${this.userAnalytics.streakDays} days`);
+                    }
+
+                    return insights.join(' ') || 'Start creating projects and ideas to see AI insights!';
+                }
+
+                awardAchievement(emoji, title, description, type = 'automatic') {
+                    const exists = this.achievements.some(a => a.title === title);
+                    if (exists) return;
+
+                    const achievement = {
+                        id: Date.now(),
+                        emoji,
+                        title,
+                        description,
+                        type,
+                        earnedAt: new Date().toISOString(),
+                        productivityScore: this.userAnalytics.productivityScore
+                    };
+
+                    this.achievements.push(achievement);
+                    this.saveAchievements();
+                    this.showAchievementNotification(achievement);
+                    
+                    return achievement;
+                }
+
+                showAchievementNotification(achievement) {
+                    const notification = document.createElement('div');
+                    notification.className = 'achievement-notification';
+                    notification.style.cssText = `
+                        position: fixed;
+                        top: 20px;
+                        right: 20px;
+                        z-index: 9999;
+                        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                        color: white;
+                        padding: 20px;
+                        border-radius: 15px;
+                        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+                        min-width: 320px;
+                        animation: slideIn 0.5s ease-out;
+                    `;
+                    
+                    notification.innerHTML = `
+                        <div style="display: flex; align-items: center; gap: 15px;">
+                            <div style="font-size: 2rem;">${achievement.emoji}</div>
+                            <div>
+                                <div style="font-weight: bold; font-size: 1.1rem;">🎉 Achievement Unlocked!</div>
+                                <div style="font-weight: 600; margin: 5px 0;">${achievement.title}</div>
+                                <div style="font-size: 0.9rem; opacity: 0.9;">${achievement.description}</div>
+                                ${achievement.type === 'ai-suggested' ? '<div style="font-size: 0.8rem; margin-top: 5px; opacity: 0.8;">🤖 AI-Powered Achievement</div>' : ''}
+                            </div>
+                        </div>
+                    `;
+                    
+                    const style = document.createElement('style');
+                    style.textContent = `
+                        @keyframes slideIn {
+                            from { transform: translateX(100%); opacity: 0; }
+                            to { transform: translateX(0); opacity: 1; }
+                        }
+                        @keyframes slideOut {
+                            from { transform: translateX(0); opacity: 1; }
+                            to { transform: translateX(100%); opacity: 0; }
+                        }
+                    `;
+                    document.head.appendChild(style);
+                    
+                    document.body.appendChild(notification);
+                    
+                    setTimeout(() => {
+                        notification.style.animation = 'slideOut 0.5s ease-in';
+                        setTimeout(() => notification.remove(), 500);
+                    }, 6000);
+                    
+                    notification.addEventListener('click', () => {
+                        notification.style.animation = 'slideOut 0.5s ease-in';
+                        setTimeout(() => notification.remove(), 500);
+                    });
+                }
+
+                saveAnalytics() {
+                    localStorage.setItem('user_analytics', JSON.stringify(this.userAnalytics));
+                }
+
+                saveAchievements() {
+                    localStorage.setItem('ai_achievements', JSON.stringify(this.achievements));
+                }
+
+                getAchievements() {
+                    return this.achievements.sort((a, b) => new Date(b.earnedAt) - new Date(a.earnedAt));
+                }
+
+                getAnalytics() {
+                    return this.userAnalytics;
+                }
+
+                getProductivityInsights() {
+                    return this.userAnalytics.aiInsights || 'Start using the app to see AI-powered insights!';
+                }
+            }
+
+            aiAchievements = new AIAchievementsSystem();
+            loadAchievements();
+        }
+
+        function updateDashboard() {
+            const analytics = aiAchievements.getAnalytics();
+            
+            document.getElementById('total-projects').textContent = appState.projects.length;
+            document.getElementById('total-tasks').textContent = appState.projects.reduce((sum, p) => sum + (p.tasks || []).length, 0);
+            document.getElementById('total-ideas').textContent = appState.ideas.length;
+            document.getElementById('focus-sessions').textContent = analytics.totalSessions;
+            document.getElementById('productivity-score').textContent = analytics.productivityScore;
+            document.getElementById('current-streak').textContent = analytics.streakDays;
+            document.getElementById('sessions-today').textContent = analytics.totalSessions;
+            document.getElementById('total-focus-time').textContent = analytics.totalFocusTime;
+            document.getElementById('timer-streak').textContent = analytics.streakDays;
+
+            // Update dashboard insights
+            const insightsContainer = document.getElementById('dashboard-insights');
+            const insights = aiAchievements.getProductivityInsights();
+            insightsContainer.innerHTML = `<div class="insight-card">${insights}</div>`;
+        }
+
+        function updateProjectSelectors() {
+            const selectors = ['ai-project-context', 'ideas-project-context', 'mindmap-project-context'];
+            selectors.forEach(selectorId => {
+                const selector = document.getElementById(selectorId);
+                if (selector) {
+                    while (selector.children.length > 1) {
+                        selector.removeChild(selector.lastChild);
+                    }
+                    
+                    appState.projects.forEach(project => {
+                        const option = document.createElement('option');
+                        option.value = project.id;
+                        option.textContent = project.name;
+                        selector.appendChild(option);
+                    });
+                }
+            });
+        }
+
+        // Project Management
+        function showCreateProjectModal() {
+            new bootstrap.Modal(document.getElementById('createProjectModal')).show();
+        }
+
+        function createProject() {
+            const name = document.getElementById('project-name').value;
+            const category = document.getElementById('project-category').value;
+            const description = document.getElementById('project-description').value;
+            const priority = document.getElementById('project-priority').value;
+            const dueDate = document.getElementById('project-due-date').value;
+
+            if (!name.trim()) {
+                alert('Please enter a project name');
+                return;
+            }
+
+            const project = {
+                id: Date.now(),
+                name: name.trim(),
+                category,
+                description: description.trim(),
+                priority,
+                dueDate,
+                createdAt: new Date().toISOString(),
+                tasks: [],
+                status: 'active'
+            };
+
+            appState.projects.push(project);
+            localStorage.setItem('projects', JSON.stringify(appState.projects));
+            
+            bootstrap.Modal.getInstance(document.getElementById('createProjectModal')).hide();
+            document.getElementById('project-form').reset();
+            
+            loadProjects();
+            updateDashboard();
+            updateProjectSelectors();
+            
+            // Track with AI achievements
+            aiAchievements.updateUserActivity('project_created');
+        }
+
+        function loadProjects() {
+            const container = document.getElementById('projects-container');
+            // If there are no projects at all, show a friendly message and exit
+            if (!appState.projects || appState.projects.length === 0) {
+                container.innerHTML = '<p class="text-muted">No projects yet. Create your first project to get started!</p>';
+                return;
+            }
+
+            // Build a filtered list of projects based on the current search input
+            const searchElement = document.getElementById('project-search');
+            const query = searchElement ? (searchElement.value || '').trim().toLowerCase() : '';
+            const filteredProjects = appState.projects.filter(p => {
+                return !query || (p.name && p.name.toLowerCase().includes(query));
+            });
+
+            // If there are no matching projects, display a different message
+            if (filteredProjects.length === 0) {
+                container.innerHTML = '<p class="text-muted">No projects match your search criteria.</p>';
+                return;
+            }
+
+            // Render each filtered project card
+            container.innerHTML = filteredProjects.map(project => `
+                <div class="project-card">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h5>${project.name}</h5>
+                            <div class="markdown-content mb-2">${project.description ? marked.parse(project.description) : '<em>No description</em>'}</div>
+                            <div>
+                                <span class="badge bg-primary">${project.category}</span>
+                                <span class="badge bg-${getPriorityColor(project.priority)}">${project.priority}</span>
+                                ${project.dueDate ? `<span class="badge bg-info">${new Date(project.dueDate).toLocaleDateString('en-AU')}</span>` : ''}
+                            </div>
+                        </div>
+                        <div class="dropdown">
+                            <button class="btn btn-outline-secondary btn-sm dropdown-toggle" data-bs-toggle="dropdown">
+                                Actions
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#" onclick="deleteProject(${project.id})">Delete</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="mt-3 d-flex justify-content-between align-items-center">
+                        <small class="text-muted">Tasks: ${(project.tasks || []).length} | Created: ${new Date(project.createdAt).toLocaleDateString('en-AU')}</small>
+                        <button class="btn btn-sm btn-outline-primary" onclick="addTaskToProject(${project.id})" aria-label="Add Task">
+                            <i class="fas fa-plus" aria-hidden="true"></i> Add Task
+                        </button>
+                    </div>
+
+                    <!-- Render task list if this project has tasks -->
+                    ${project.tasks && project.tasks.length ? `
+                    <ul class="list-group list-group-flush mt-2">
+                        ${project.tasks.map(task => `
+                            <li class="list-group-item d-flex justify-content-between align-items-center${task.status === 'completed' ? ' completed-task' : ''}">
+                                <div class="d-flex align-items-center">
+                                    <input type="checkbox" class="form-check-input me-2" onclick="toggleTaskStatus(${project.id}, ${task.id})" ${task.status === 'completed' ? 'checked' : ''}>
+                                    <span>${task.title}</span>
+                                </div>
+                                <div class="d-flex align-items-center">
+                                    ${task.dueDate ? `<small class="text-muted me-2">${new Date(task.dueDate).toLocaleDateString('en-AU')}</small>` : ''}
+                                    <span class="badge bg-${getPriorityColor(task.priority)} me-2">${task.priority}</span>
+                                    <button class="btn btn-sm btn-outline-danger" onclick="deleteTask(${project.id}, ${task.id})"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </li>
+                        `).join('')}
+                    </ul>
+                    ` : ''}
+                </div>
+            `).join('');
+
+            // After rendering projects, update any project-based selectors (AI assistant, ideas, mind maps)
+            updateProjectSelectors();
+        }
+
+        function getPriorityColor(priority) {
+            const colors = { low: 'secondary', medium: 'warning', high: 'danger', critical: 'dark' };
+            return colors[priority] || 'secondary';
+        }
+
+        // Filter projects based on a search query. Updates appState.filterQuery and reloads the project list.
+        function filterProjects(query) {
+            // Normalize input; store lowercase query for case-insensitive comparisons
+            appState.filterQuery = (query || '').trim().toLowerCase();
+            loadProjects();
+        }
+
+        function deleteProject(projectId) {
+            if (confirm('Are you sure you want to delete this project?')) {
+                appState.projects = appState.projects.filter(p => p.id !== projectId);
+                localStorage.setItem('projects', JSON.stringify(appState.projects));
+                loadProjects();
+                updateDashboard();
+                updateProjectSelectors();
+            }
+        }
+
+        // AI Assistant
+        async function sendMessage() {
+            const input = document.getElementById('chat-input');
+            const message = input.value.trim();
+            if (!message) return;
+
+            const projectContext = document.getElementById('ai-project-context').value;
+            const selectedProject = appState.projects.find(p => p.id == projectContext);
+
+            addChatMessage(message, 'user');
+            input.value = '';
+
+            const typingDiv = addChatMessage('AI is thinking...', 'assistant');
+
+            try {
+                // Build a contextual prompt if a project is selected.  When a
+                // project is chosen, include its name, description, and a summary
+                // of its tasks (title, description, priority, due date, and status).
+                let contextPrompt = message;
+                if (selectedProject) {
+                    // Start with the project name and description
+                    let projectSummary = `Project Context: "${selectedProject.name}" - ${selectedProject.description}`;
+                    // Build a tasks summary.  If the project has tasks, list them; otherwise indicate none.
+                    let tasksSummary = '';
+                    if (Array.isArray(selectedProject.tasks) && selectedProject.tasks.length > 0) {
+                        tasksSummary += '\nProject Tasks:';
+                        selectedProject.tasks.forEach((task, index) => {
+                            const status = task.completed ? 'Completed' : 'Pending';
+                            const desc = task.description ? ` - ${task.description}` : '';
+                            const due = task.dueDate ? ` (Due: ${task.dueDate})` : '';
+                            const priority = task.priority ? ` [${task.priority}]` : '';
+                            tasksSummary += `\n${index + 1}. ${task.title}${desc}${due}${priority} — Status: ${status}`;
+                        });
+                    } else {
+                        tasksSummary += '\nProject Tasks: None currently assigned.';
+                    }
+                    // Build a saved ideas summary for this project.  If there are any ideas associated with
+                    // the project, list them; otherwise leave the section empty.
+                    let ideasSummary = '';
+                    const projectIdeas = appState.ideas.filter(idea => idea.projectId == selectedProject.id);
+                    if (projectIdeas.length > 0) {
+                        ideasSummary += '\nSaved Ideas:';
+                        projectIdeas.forEach((idea, idx) => {
+                            ideasSummary += `\n${idx + 1}. ${idea.title} - ${idea.description}`;
+                        });
+                    }
+                    contextPrompt = `${projectSummary}${tasksSummary}${ideasSummary}\n\nUser Question: ${message}`;
+                }
+                // Use the callAI helper to interact with the API and provide a graceful fallback
+                const aiResponse = await callAI(contextPrompt);
+                typingDiv.remove();
+                // If the AI responded successfully, display it. Otherwise, if we're
+                // offline and the request contained task-related phrasing, provide a
+                // local fallback that lists the project's tasks. This ensures the
+                // assistant can still answer basic questions about your tasks when
+                // the remote service is unavailable.
+                const offlineMessage = 'The AI service is unavailable in offline mode. Please try again later or connect to the internet.';
+                    if (!aiResponse || aiResponse.trim() === '' || aiResponse.includes(offlineMessage)) {
+                    // Check if user asked about tasks or ideas and provide a local fallback
+                    const lowerMsg = message.toLowerCase();
+                    if (selectedProject &&
+                        (lowerMsg.includes('task') || lowerMsg.includes('todo') || lowerMsg.includes('to-do'))) {
+                        if (Array.isArray(selectedProject.tasks) && selectedProject.tasks.length > 0) {
+                            let taskList = '';
+                            selectedProject.tasks.forEach((task, index) => {
+                                const status = task.completed ? 'Completed' : 'Pending';
+                                const due = task.dueDate ? ` (due ${task.dueDate})` : '';
+                                const priority = task.priority ? ` [${task.priority}]` : '';
+                                taskList += `\n${index + 1}. ${task.title}${due}${priority} — ${status}`;
+                            });
+                            addChatMessage(
+                                `Here are your current tasks for the "${selectedProject.name}" project:${taskList}`,
+                                'assistant',
+                                false
+                            );
+                        } else {
+                            addChatMessage(
+                                `There are currently no tasks associated with the "${selectedProject.name}" project.`,
+                                'assistant',
+                                false
+                            );
+                        }
+                    } else if (selectedProject && lowerMsg.includes('idea')) {
+                        // Provide a summary of saved ideas when the user asks about ideas
+                        const projectIdeas = appState.ideas.filter(idea => idea.projectId == selectedProject.id);
+                        if (projectIdeas.length > 0) {
+                            let ideasList = '';
+                            projectIdeas.forEach((idea, index) => {
+                                ideasList += `\n${index + 1}. ${idea.title} — ${idea.description}`;
+                            });
+                            addChatMessage(
+                                `Here are your saved ideas for the "${selectedProject.name}" project:${ideasList}`,
+                                'assistant',
+                                false
+                            );
+                        } else {
+                            addChatMessage(
+                                `There are no saved ideas associated with the "${selectedProject.name}" project.`,
+                                'assistant',
+                                false
+                            );
+                        }
+                    } else {
+                        addChatMessage('The AI service is currently offline. Please try again later.', 'assistant');
+                    }
+                } else {
+                    addChatMessage(aiResponse, 'assistant', true);
+                }
+            } catch (error) {
+                // Remove the typing indicator and show a generic error message
+                typingDiv.remove();
+                addChatMessage('Sorry, there was an error connecting to the AI service.', 'assistant');
+            }
+        }
+
+        function addChatMessage(message, sender, isMarkdown = false) {
+            const container = document.getElementById('chat-container');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+            
+            if (isMarkdown && sender === 'assistant') {
+                messageDiv.innerHTML = `<strong>AI Assistant:</strong><div class="markdown-content">${marked.parse(message)}</div>`;
+            } else {
+                messageDiv.innerHTML = `<strong>${sender === 'user' ? 'You' : 'AI Assistant'}:</strong> ${message}`;
+            }
+            
+            container.appendChild(messageDiv);
+            container.scrollTop = container.scrollHeight;
+            return messageDiv;
+        }
+
+        // Timer Settings Functions
+        function showTimerSettings() {
+            loadTimerSettingsForm();
+            new bootstrap.Modal(document.getElementById('timerSettingsModal')).show();
+        }
+
+        function loadTimerSettingsForm() {
+            const settings = appState.timerSettings;
+            document.getElementById('work-duration').value = settings.workDuration;
+            document.getElementById('short-break-duration').value = settings.shortBreakDuration;
+            document.getElementById('long-break-duration').value = settings.longBreakDuration;
+            document.getElementById('sessions-before-long-break').value = settings.sessionsBeforeLongBreak;
+            document.getElementById('sound-notifications').checked = settings.soundNotifications;
+            document.getElementById('auto-start-breaks').checked = settings.autoStartBreaks;
+            document.getElementById('auto-start-work').checked = settings.autoStartWork;
+        }
+
+        function saveTimerSettings() {
+            const settings = {
+                workDuration: parseInt(document.getElementById('work-duration').value),
+                shortBreakDuration: parseInt(document.getElementById('short-break-duration').value),
+                longBreakDuration: parseInt(document.getElementById('long-break-duration').value),
+                sessionsBeforeLongBreak: parseInt(document.getElementById('sessions-before-long-break').value),
+                soundNotifications: document.getElementById('sound-notifications').checked,
+                autoStartBreaks: document.getElementById('auto-start-breaks').checked,
+                autoStartWork: document.getElementById('auto-start-work').checked
+            };
+
+            appState.timerSettings = settings;
+            localStorage.setItem('timerSettings', JSON.stringify(settings));
+            
+            // Update current timer if not running
+            if (!appState.timerState.isRunning) {
+                resetTimer();
+            }
+            
+            updateTimerDisplay();
+            bootstrap.Modal.getInstance(document.getElementById('timerSettingsModal')).hide();
+        }
+
+        function updateTimerDisplay() {
+            const settings = appState.timerSettings;
+            document.getElementById('session-duration').textContent = `${settings.workDuration} min`;
+            document.getElementById('sound-status').textContent = settings.soundNotifications ? 'On' : 'Off';
+        }
+
+        function playNotificationSound() {
+            if (appState.timerSettings.soundNotifications) {
+                // Create a simple beep sound
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.frequency.value = 800;
+                oscillator.type = 'sine';
+                
+                gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+                
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 0.5);
+            }
+        }
+
+        // Focus Timer
+        function startTimer() {
+            if (appState.timerState.isRunning) return;
+            
+            appState.timerState.isRunning = true;
+            document.getElementById('timer-start').disabled = true;
+            document.getElementById('timer-pause').disabled = false;
+            
+            appState.timerState.interval = setInterval(() => {
+                appState.timerState.timeLeft--;
+                updateTimerDisplayTime();
+                updateTimerProgress();
+                
+                if (appState.timerState.timeLeft <= 0) {
+                    completeSession();
+                }
+            }, 1000);
+        }
+
+        function pauseTimer() {
+            appState.timerState.isRunning = false;
+            clearInterval(appState.timerState.interval);
+            
+            document.getElementById('timer-start').disabled = false;
+            document.getElementById('timer-pause').disabled = true;
+        }
+
+        function completeSession() {
+            pauseTimer();
+            playNotificationSound();
+            
+            // Track with AI achievements
+            if (aiAchievements) {
+                aiAchievements.trackFocusSession(appState.timerState.sessionType);
+            }
+            
+            // Update session count and determine next session type
+            if (appState.timerState.sessionType === 'work') {
+                appState.timerState.sessionCount++;
+                
+                // Determine if it's time for a long break
+                if (appState.timerState.sessionCount % appState.timerSettings.sessionsBeforeLongBreak === 0) {
+                    appState.timerState.sessionType = 'longBreak';
+                } else {
+                    appState.timerState.sessionType = 'shortBreak';
+                }
+            } else {
+                // After any break, go back to work
+                appState.timerState.sessionType = 'work';
+            }
+            
+            // Update session type display
+            updateSessionTypeDisplay();
+            
+            // Reset timer for next session
+            resetTimer();
+            
+            // Auto-start next session if enabled
+            if ((appState.timerState.sessionType !== 'work' && appState.timerSettings.autoStartBreaks) ||
+                (appState.timerState.sessionType === 'work' && appState.timerSettings.autoStartWork)) {
+                setTimeout(() => startTimer(), 1000);
+            }
+        }
+
+        function updateSessionTypeDisplay() {
+            const sessionTypeMap = {
+                'work': 'Work',
+                'shortBreak': 'Short Break',
+                'longBreak': 'Long Break'
+            };
+            document.getElementById('session-type').textContent = sessionTypeMap[appState.timerState.sessionType];
+        }
+
+        function resetTimer() {
+            clearInterval(appState.timerState.interval);
+            appState.timerState.isRunning = false;
+            
+            // Set timer based on current session type and settings
+            const settings = appState.timerSettings;
+            if (appState.timerState.sessionType === 'work') {
+                appState.timerState.timeLeft = settings.workDuration * 60;
+                appState.timerState.totalTime = settings.workDuration * 60;
+            } else if (appState.timerState.sessionType === 'shortBreak') {
+                appState.timerState.timeLeft = settings.shortBreakDuration * 60;
+                appState.timerState.totalTime = settings.shortBreakDuration * 60;
+            } else if (appState.timerState.sessionType === 'longBreak') {
+                appState.timerState.timeLeft = settings.longBreakDuration * 60;
+                appState.timerState.totalTime = settings.longBreakDuration * 60;
+            }
+            
+            document.getElementById('timer-start').disabled = false;
+            document.getElementById('timer-pause').disabled = true;
+            updateTimerDisplayTime();
+            updateTimerProgress();
+        }
+
+        function updateTimerDisplayTime() {
+            const minutes = Math.floor(appState.timerState.timeLeft / 60);
+            const seconds = appState.timerState.timeLeft % 60;
+            document.getElementById('timer-display').textContent = 
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        function updateTimerProgress() {
+            const progress = ((appState.timerState.totalTime - appState.timerState.timeLeft) / appState.timerState.totalTime) * 100;
+            document.getElementById('timer-progress').style.width = `${progress}%`;
+        }
+
+        // Ideas Saving Functions
+        let generatedIdeasTemp = [];
+
+        async function generateIdeas() {
+            const prompt = document.getElementById('ideas-prompt').value.trim();
+            const category = document.getElementById('ideas-category').value;
+            const count = document.getElementById('ideas-count').value;
+            const projectId = document.getElementById('ideas-project-context').value;
+
+            if (!prompt) {
+                alert('Please describe what kind of ideas you need');
+                return;
+            }
+
+            const button = document.querySelector('#ideas button[onclick="generateIdeas()"]');
+            button.disabled = true;
+            button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generating...';
+
+            try {
+                let contextPrompt = `Generate ${count} creative and practical ideas for: ${prompt}. Category: ${category}.`;
+                
+                if (projectId) {
+                    const project = appState.projects.find(p => p.id == projectId);
+                    if (project) {
+                        contextPrompt += ` Project context: ${project.name} - ${project.description}`;
+                    }
+                }
+
+                const response = await callAI(contextPrompt + ' Format each idea as a clear title followed by a brief description. Make them actionable and specific.');
+                
+                // Parse response into individual ideas
+                const ideaTexts = response.split(/\d+\.|\n\n/).filter(text => text.trim());
+                generatedIdeasTemp = [];
+                
+                ideaTexts.forEach((ideaText, index) => {
+                    const lines = ideaText.trim().split('\n');
+                    const title = lines[0].replace(/^\*\*|\*\*$/g, '').trim();
+                    const description = lines.slice(1).join(' ').trim();
+                    
+                    if (title) {
+                        generatedIdeasTemp.push({
+                            id: Date.now() + index,
+                            title,
+                            description: description || title,
+                            category,
+                            projectId: projectId || null,
+                            createdAt: new Date().toISOString()
+                        });
+                    }
+                });
+
+                displayGeneratedIdeas();
+                
+                // Track with AI achievements
+                aiAchievements.updateUserActivity('ideas_generated', { count: generatedIdeasTemp.length });
+                
+            } catch (error) {
+                console.error('Error generating ideas:', error);
+                alert('Error generating ideas. Please try again.');
+            } finally {
+                button.disabled = false;
+                button.innerHTML = '<i class="fas fa-lightbulb"></i> Generate Ideas';
+            }
+        }
+
+        function displayGeneratedIdeas() {
+            const container = document.getElementById('generated-ideas-container');
+            const listContainer = document.getElementById('generated-ideas-list');
+            
+            if (generatedIdeasTemp.length === 0) {
+                container.style.display = 'none';
+                return;
+            }
+            
+            container.style.display = 'block';
+            listContainer.innerHTML = generatedIdeasTemp.map(idea => `
+                <div class="idea-card mb-3">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h6>${idea.title}</h6>
+                            <p class="mb-1">${idea.description}</p>
+                            <small class="text-muted">Category: ${idea.category}</small>
+                        </div>
+                        <button class="btn btn-sm btn-outline-danger" onclick="removeGeneratedIdea(${idea.id})">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function removeGeneratedIdea(ideaId) {
+            generatedIdeasTemp = generatedIdeasTemp.filter(idea => idea.id !== ideaId);
+            displayGeneratedIdeas();
+        }
+
+        function saveGeneratedIdeas() {
+            // Save all temporarily generated ideas to the persistent list.  Count them before clearing the temp array
+            // so the success message accurately reflects how many were saved.
+            if (generatedIdeasTemp.length === 0) {
+                alert('No ideas to save');
+                return;
+            }
+
+            // Determine how many ideas will be saved
+            const countToSave = generatedIdeasTemp.length;
+            // Add all generated ideas to the persistent state
+            appState.ideas.push(...generatedIdeasTemp);
+            localStorage.setItem('ideas', JSON.stringify(appState.ideas));
+
+            // Clear the temporary list and refresh the UI
+            generatedIdeasTemp = [];
+            displayGeneratedIdeas();
+            displaySavedIdeas();
+            updateDashboard();
+
+            alert(`${countToSave} idea${countToSave !== 1 ? 's' : ''} saved successfully!`);
+        }
+
+        function displaySavedIdeas() {
+            const container = document.getElementById('saved-ideas-list');
+            
+            if (appState.ideas.length === 0) {
+                container.innerHTML = '<p class="text-muted">No saved ideas yet. Generate and save some ideas!</p>';
+                return;
+            }
+            
+            container.innerHTML = appState.ideas.slice().reverse().map(idea => `
+                <div class="idea-card mb-3">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h6>${idea.title}</h6>
+                            <p class="mb-1">${idea.description}</p>
+                            <small class="text-muted">
+                                Category: ${idea.category} | 
+                                ${idea.projectId ? `Project: ${appState.projects.find(p => p.id == idea.projectId)?.name || 'Unknown'}` : 'No project'} | 
+                                ${new Date(idea.createdAt).toLocaleDateString('en-AU')}
+                            </small>
+                        </div>
+                        <button class="btn btn-sm btn-outline-danger" onclick="deleteSavedIdea(${idea.id})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function deleteSavedIdea(ideaId) {
+            if (confirm('Are you sure you want to delete this idea?')) {
+                appState.ideas = appState.ideas.filter(idea => idea.id !== ideaId);
+                localStorage.setItem('ideas', JSON.stringify(appState.ideas));
+                displaySavedIdeas();
+                updateDashboard();
+            }
+        }
+
+        function clearAllIdeas() {
+            if (confirm('Are you sure you want to delete all saved ideas?')) {
+                appState.ideas = [];
+                localStorage.setItem('ideas', JSON.stringify(appState.ideas));
+                displaySavedIdeas();
+                updateDashboard();
+            }
+        }
+
+        // Task Management Functions
+        function addTaskToProject(projectId) {
+            document.getElementById('task-project-id').value = projectId;
+            new bootstrap.Modal(document.getElementById('taskModal')).show();
+        }
+
+        function saveTask() {
+            const projectId = parseInt(document.getElementById('task-project-id').value);
+            const title = document.getElementById('task-title').value.trim();
+            const description = document.getElementById('task-description').value.trim();
+            const priority = document.getElementById('task-priority').value;
+            const dueDate = document.getElementById('task-due-date').value;
+
+            if (!title) {
+                alert('Please enter a task title');
+                return;
+            }
+
+            const project = appState.projects.find(p => p.id === projectId);
+            if (!project) {
+                alert('Project not found');
+                return;
+            }
+
+            if (!project.tasks) {
+                project.tasks = [];
+            }
+
+            const task = {
+                id: Date.now(),
+                title,
+                description,
+                priority,
+                dueDate,
+                status: 'todo',
+                createdAt: new Date().toISOString()
+            };
+
+            project.tasks.push(task);
+            localStorage.setItem('projects', JSON.stringify(appState.projects));
+            
+            bootstrap.Modal.getInstance(document.getElementById('taskModal')).hide();
+            document.getElementById('task-form').reset();
+            
+            loadProjects();
+            updateDashboard();
+            
+            // Track with AI achievements
+            aiAchievements.updateUserActivity('task_created');
+        }
+
+        function toggleTaskStatus(projectId, taskId) {
+            const project = appState.projects.find(p => p.id === projectId);
+            const task = project.tasks.find(t => t.id === taskId);
+            
+            task.status = task.status === 'completed' ? 'todo' : 'completed';
+            localStorage.setItem('projects', JSON.stringify(appState.projects));
+            
+            loadProjects();
+            updateDashboard();
+            
+            if (task.status === 'completed') {
+                aiAchievements.updateUserActivity('task_completed');
+            }
+        }
+
+        function deleteTask(projectId, taskId) {
+            if (confirm('Are you sure you want to delete this task?')) {
+                const project = appState.projects.find(p => p.id === projectId);
+                project.tasks = project.tasks.filter(t => t.id !== taskId);
+                localStorage.setItem('projects', JSON.stringify(appState.projects));
+                
+                loadProjects();
+                updateDashboard();
+            }
+        }
+
+        function loadIdeas() {
+            const container = document.getElementById('ideas-container');
+            if (appState.ideas.length === 0) {
+                container.innerHTML = '<p class="text-muted">No ideas generated yet. Use the form above to generate your first ideas!</p>';
+                return;
+            }
+
+            container.innerHTML = appState.ideas.map(idea => `
+                <div class="idea-card">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <h6>${idea.prompt}</h6>
+                        <small>${new Date(idea.createdAt).toLocaleDateString('en-AU')}</small>
+                    </div>
+                    <div class="markdown-content">${marked.parse(idea.content)}</div>
+                    <div class="mt-2">
+                        <span class="badge bg-light text-dark">${idea.category}</span>
+                        ${idea.projectId ? `<span class="badge bg-info">Project Context</span>` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Mind Maps
+        async function createMindMap() {
+            const prompt = document.getElementById('mindmap-prompt').value.trim();
+            const type = document.getElementById('mindmap-type').value;
+            const projectContext = document.getElementById('mindmap-project-context').value;
+
+            if (!prompt) {
+                alert('Please describe your mind map concept');
+                return;
+            }
+
+            const selectedProject = appState.projects.find(p => p.id == projectContext);
+            // Hide the refresh button at the beginning of each new generation attempt
+            const refreshBtnContainer = document.getElementById('mindmap-refresh-buttons');
+            if (refreshBtnContainer) {
+                refreshBtnContainer.style.display = 'none';
+            }
+            // Start with an empty context. We'll build it up based on the selected project, tasks, and ideas.
+            let contextPrompt = '';
+
+            if (selectedProject) {
+                // Include project name and description
+                contextPrompt += `Project Context: "${selectedProject.name}" - ${selectedProject.description}`;
+                // Summarise tasks for the project
+                if (Array.isArray(selectedProject.tasks) && selectedProject.tasks.length > 0) {
+                    contextPrompt += '\n\nProject Tasks:';
+                    selectedProject.tasks.forEach((task, idx) => {
+                        const status = task.completed ? 'Completed' : 'Pending';
+                        const due = task.dueDate ? ` (Due: ${task.dueDate})` : '';
+                        const priority = task.priority ? ` [${task.priority}]` : '';
+                        const desc = task.description ? ` - ${task.description}` : '';
+                        contextPrompt += `\n${idx + 1}. ${task.title}${desc}${due}${priority} — Status: ${status}`;
+                    });
+                } else {
+                    contextPrompt += '\n\nProject Tasks: None currently assigned.';
+                }
+                // Summarise saved ideas associated with this project. If none exist, fall back to general ideas.
+                const projectIdeas = appState.ideas.filter(idea => idea.projectId == selectedProject.id);
+                if (projectIdeas.length > 0) {
+                    contextPrompt += '\n\nSaved Ideas:';
+                    projectIdeas.forEach((idea, idx) => {
+                        contextPrompt += `\n${idx + 1}. ${idea.title} - ${idea.description}`;
+                    });
+                } else {
+                    // Check for ideas not tied to any project (general ideas)
+                    const generalIdeas = appState.ideas.filter(idea => !idea.projectId);
+                    if (generalIdeas.length > 0) {
+                        contextPrompt += '\n\nGeneral Saved Ideas:';
+                        generalIdeas.forEach((idea, idx) => {
+                            contextPrompt += `\n${idx + 1}. ${idea.title} - ${idea.description}`;
+                        });
+                    }
+                }
+                contextPrompt += '\n';
+            }
+            // Append the final instruction regardless of whether a project was selected
+            contextPrompt += `\nCreate a ${type} diagram in Mermaid syntax for: ${prompt}. Return only the Mermaid code without explanations.`;
+
+            try {
+                // Use the callAI helper to interact with the AI service. If offline, callAI returns a fallback message.
+                const aiResponse = await callAI(contextPrompt);
+                let mermaidCode = (aiResponse || '').trim();
+                // If the AI is offline or returns an empty or generic message, trigger fallback.
+                if (!mermaidCode || /offline mode/i.test(mermaidCode) || !/^graph\s/i.test(mermaidCode)) {
+                    throw new Error('Invalid or unavailable AI response');
+                }
+                // Before rendering, validate the Mermaid code by attempting to parse it. Some AI responses
+                // may begin with `graph` but still contain syntax errors. If parsing fails, we fall back.
+                let isValidMermaid = true;
+                if (typeof window.mermaid !== 'undefined' && typeof window.mermaid.parse === 'function') {
+                    try {
+                        window.mermaid.parse(mermaidCode);
+                    } catch (parseErr) {
+                        // Parsing failed; treat as invalid so fallback triggers
+                        isValidMermaid = false;
+                    }
+                }
+                if (!isValidMermaid) {
+                    throw new Error('Invalid Mermaid syntax');
+                }
+                // If we reach here, we have valid Mermaid code. Render the diagram.
+                renderMindMapDiagram(prompt, mermaidCode);
+                // Track with AI achievements
+                aiAchievements.updateUserActivity('mindmap_created');
+            } catch (error) {
+                // On error (invalid or unavailable AI response), display an error message instead of using a fallback diagram.
+                const container = document.getElementById('mindmap-container');
+                if (container) {
+                    container.innerHTML = `<div class="alert alert-danger">Failed to generate a valid mind map. Please refine your prompt or try again later.</div>`;
+                }
+                // Hide export buttons, since there's nothing to export
+                const exportButtons = document.getElementById('mindmap-export-buttons');
+                if (exportButtons) {
+                    exportButtons.style.display = 'none';
+                }
+            }
+        }
+
+        // Achievements
+        function loadAchievements() {
+            const container = document.getElementById('achievements-container');
+            const analytics = aiAchievements.getAnalytics();
+            const achievements = aiAchievements.getAchievements();
+            
+            document.getElementById('total-achievements').textContent = achievements.length;
+            document.getElementById('achievement-productivity-score').textContent = analytics.productivityScore;
+            document.getElementById('achievement-streak').textContent = analytics.streakDays;
+
+            if (achievements.length === 0) {
+                container.innerHTML = '<p class="text-muted">Complete tasks and projects to unlock AI-powered achievements!</p>';
+            } else {
+                container.innerHTML = achievements.map(achievement => `
+                    <div class="achievement-badge ${achievement.type === 'ai-suggested' ? 'ai-suggested' : ''}">
+                        ${achievement.emoji} ${achievement.title} - ${achievement.description}
+                        <small class="d-block mt-1">${new Date(achievement.earnedAt).toLocaleDateString('en-AU')}</small>
+                        ${achievement.type === 'ai-suggested' ? '<small class="d-block">🤖 AI-Powered</small>' : ''}
+                    </div>
+                `).join('');
+            }
+
+            // Update AI insights
+            const insightsContainer = document.getElementById('ai-insights-container');
+            const insights = aiAchievements.getProductivityInsights();
+            insightsContainer.innerHTML = `<div class="insight-card">${insights}</div>`;
+        }
+
+        // Habit Tracker Functions
+        let habits = JSON.parse(localStorage.getItem('habits')) || [];
+        let aiBackgroundAssistant = {
+            enabled: false,
+            lastActivity: null,
+            suggestionQueue: []
+        };
+
+        function openAddHabitModal() {
+            const modal = new bootstrap.Modal(document.getElementById('addHabitModal'));
+            modal.show();
+        }
+
+        function saveHabit() {
+            const name = document.getElementById('habit-name').value;
+            const type = document.getElementById('habit-type').value;
+            const category = document.getElementById('habit-category').value;
+            const description = document.getElementById('habit-description').value;
+            const frequency = document.getElementById('habit-frequency').value;
+            const reminderTime = document.getElementById('habit-reminder-time').value;
+            const aiReminders = document.getElementById('ai-reminders').checked;
+            const aiMotivation = document.getElementById('ai-motivation').checked;
+            const aiAnalysis = document.getElementById('ai-analysis').checked;
+
+            if (!name.trim()) {
+                alert('Please enter a habit name');
+                return;
+            }
+
+            const habit = {
+                id: Date.now(),
+                name: name.trim(),
+                type,
+                category,
+                description: description.trim(),
+                frequency,
+                reminderTime,
+                aiPreferences: {
+                    reminders: aiReminders,
+                    motivation: aiMotivation,
+                    analysis: aiAnalysis
+                },
+                createdAt: new Date().toISOString(),
+                streak: 0,
+                completions: [],
+                lastCompleted: null
+            };
+
+            habits.push(habit);
+            localStorage.setItem('habits', JSON.stringify(habits));
+            
+            // Close modal and refresh display
+            bootstrap.Modal.getInstance(document.getElementById('addHabitModal')).hide();
+            document.getElementById('habit-form').reset();
+            displayHabits();
+            updateHabitStats();
+            
+            // Trigger AI suggestion for new habit
+            setTimeout(() => {
+                showAISuggestion(`Great! I've added "${name}" to your habits. ${getHabitWelcomeMessage(habit)}`);
+            }, 1000);
+        }
+
+        function getHabitWelcomeMessage(habit) {
+            const messages = {
+                positive: {
+                    health: "💪 Building healthy habits is one of the best investments you can make! I'll help you stay consistent.",
+                    productivity: "🚀 Productivity habits compound over time. Small daily actions lead to big results!",
+                    learning: "📚 Learning habits create exponential growth. I'm excited to support your journey!",
+                    mindfulness: "🧘 Mindfulness habits improve every aspect of life. Let's build this together!",
+                    default: "🌟 This is a fantastic habit to build! I'll provide personalized suggestions to help you succeed."
+                },
+                breaking: {
+                    default: "💪 Breaking bad habits takes courage. I'll help you identify triggers and suggest healthier alternatives."
+                }
+            };
+            
+            return messages[habit.type][habit.category] || messages[habit.type].default || messages.positive.default;
+        }
+
+        function displayHabits(filter = 'all') {
+            const container = document.getElementById('habits-container');
+            let filteredHabits = habits;
+            
+            if (filter !== 'all') {
+                filteredHabits = habits.filter(habit => habit.type === filter);
+            }
+            
+            if (filteredHabits.length === 0) {
+                container.innerHTML = '<p class="text-muted text-center">No habits found. Add your first habit to get started!</p>';
+                return;
+            }
+            
+            container.innerHTML = filteredHabits.map(habit => `
+                <div class="habit-item ${habit.type}">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div class="flex-grow-1">
+                            <h6 class="mb-1">${habit.name}</h6>
+                            <small class="text-muted">${habit.category} • ${habit.frequency}</small>
+                            ${habit.description ? `<p class="mt-2 mb-2 small">${habit.description}</p>` : ''}
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="habit-streak">${habit.streak} day streak</span>
+                                ${habit.reminderTime ? `<small class="text-muted"><i class="fas fa-clock"></i> ${habit.reminderTime}</small>` : ''}
+                            </div>
+                        </div>
+                        <div class="text-end">
+                            <button class="btn btn-sm btn-success" onclick="completeHabit(${habit.id})">
+                                <i class="fas fa-check"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="habit-actions">
+                        <button class="btn btn-sm btn-outline-primary" onclick="viewHabitDetails(${habit.id})">
+                            <i class="fas fa-chart-line"></i> Progress
+                        </button>
+                        <button class="btn btn-sm btn-outline-info" onclick="getHabitAIAdvice(${habit.id})">
+                            <i class="fas fa-robot"></i> AI Advice
+                        </button>
+                        <button class="btn btn-sm btn-outline-danger" onclick="deleteHabit(${habit.id})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function completeHabit(habitId) {
+            const habit = habits.find(h => h.id === habitId);
+            if (!habit) return;
+            
+            const today = new Date().toDateString();
+            const lastCompleted = habit.lastCompleted ? new Date(habit.lastCompleted).toDateString() : null;
+            
+            if (lastCompleted === today) {
+                alert('You\'ve already completed this habit today!');
+                return;
+            }
+            
+            // Update habit completion
+            habit.completions.push(new Date().toISOString());
+            habit.lastCompleted = new Date().toISOString();
+            
+            // Update streak
+            if (lastCompleted === new Date(Date.now() - 86400000).toDateString()) {
+                habit.streak += 1;
+            } else {
+                habit.streak = 1;
+            }
+            
+            localStorage.setItem('habits', JSON.stringify(habits));
+            displayHabits();
+            updateHabitStats();
+            
+            // AI celebration message
+            const celebrations = [
+                `🎉 Awesome! You've completed "${habit.name}" and your streak is now ${habit.streak} days!`,
+                `💪 Great job on "${habit.name}"! Consistency is key to building lasting habits.`,
+                `🌟 Well done! "${habit.name}" completed. You're building momentum!`,
+                `🚀 Fantastic! Another day of "${habit.name}" in the books. Keep it up!`
+            ];
+            
+            setTimeout(() => {
+                showAISuggestion(celebrations[Math.floor(Math.random() * celebrations.length)]);
+            }, 500);
+        }
+
+        function filterHabits(type) {
+            displayHabits(type);
+            
+            // Update button states
+            document.querySelectorAll('.btn-outline-primary, .btn-outline-success, .btn-outline-warning').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+
+        function updateHabitStats() {
+            document.getElementById('total-habits').textContent = habits.length;
+            document.getElementById('active-streaks').textContent = habits.filter(h => h.streak > 0).length;
+            
+            const today = new Date().toDateString();
+            const completedToday = habits.filter(h => 
+                h.lastCompleted && new Date(h.lastCompleted).toDateString() === today
+            ).length;
+            document.getElementById('completed-today').textContent = completedToday;
+            
+            document.getElementById('ai-suggestions').textContent = aiBackgroundAssistant.suggestionQueue.length;
+            
+            // Update daily progress
+            updateDailyProgress();
+        }
+
+        function updateDailyProgress() {
+            const container = document.getElementById('daily-progress');
+            const today = new Date().toDateString();
+            
+            const todayHabits = habits.map(habit => {
+                const completed = habit.lastCompleted && new Date(habit.lastCompleted).toDateString() === today;
+                return {
+                    name: habit.name,
+                    completed,
+                    type: habit.type
+                };
+            });
+            
+            if (todayHabits.length === 0) {
+                container.innerHTML = '<p class="text-muted">Add habits to see your daily progress.</p>';
+                return;
+            }
+            
+            const completedCount = todayHabits.filter(h => h.completed).length;
+            const progressPercent = Math.round((completedCount / todayHabits.length) * 100);
+            
+            container.innerHTML = `
+                <div class="progress mb-3">
+                    <div class="progress-bar bg-success" style="width: ${progressPercent}%"></div>
+                </div>
+                <p class="text-center mb-2">${completedCount}/${todayHabits.length} habits completed (${progressPercent}%)</p>
+                <div class="small">
+                    ${todayHabits.map(habit => `
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="${habit.completed ? 'text-success' : 'text-muted'}">${habit.name}</span>
+                            <i class="fas fa-${habit.completed ? 'check-circle text-success' : 'circle text-muted'}"></i>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function getAIHabitAdvice() {
+            if (habits.length === 0) {
+                showAISuggestion("Add some habits first, and I'll provide personalized advice based on your patterns and goals!");
+                return;
+            }
+            
+            const advice = generateHabitAdvice();
+            showAISuggestion(advice);
+        }
+
+        function getHabitAIAdvice(habitId) {
+            const habit = habits.find(h => h.id === habitId);
+            if (!habit) return;
+            
+            const advice = generateSpecificHabitAdvice(habit);
+            showAISuggestion(advice);
+        }
+
+        function generateHabitAdvice() {
+            const totalHabits = habits.length;
+            const activeStreaks = habits.filter(h => h.streak > 0).length;
+            const today = new Date().toDateString();
+            const completedToday = habits.filter(h => 
+                h.lastCompleted && new Date(h.lastCompleted).toDateString() === today
+            ).length;
+            
+            const adviceTemplates = [
+                `You have ${totalHabits} habits tracked with ${activeStreaks} active streaks. ${completedToday > 0 ? 'Great progress today!' : 'Consider completing a habit today to build momentum.'}`,
+                `Your habit consistency is ${Math.round((activeStreaks/totalHabits)*100)}%. ${activeStreaks > totalHabits/2 ? 'Excellent work!' : 'Focus on building consistency with 1-2 key habits.'}`,
+                `${completedToday === totalHabits ? '🎉 Perfect day! All habits completed!' : `You've completed ${completedToday}/${totalHabits} habits today. ${totalHabits - completedToday} to go!`}`
+            ];
+            
+            return adviceTemplates[Math.floor(Math.random() * adviceTemplates.length)];
+        }
+
+        function generateSpecificHabitAdvice(habit) {
+            const daysSinceCreated = Math.floor((Date.now() - new Date(habit.createdAt)) / (1000 * 60 * 60 * 24));
+            const completionRate = habit.completions.length / Math.max(daysSinceCreated, 1);
+            
+            if (habit.streak === 0) {
+                return `Let's restart "${habit.name}"! Try linking it to an existing routine or setting a specific time. Small steps lead to big changes.`;
+            } else if (habit.streak < 7) {
+                return `You're building momentum with "${habit.name}"! The first week is crucial. Focus on consistency over perfection.`;
+            } else if (habit.streak < 30) {
+                return `Great progress with "${habit.name}"! You're in the habit formation zone. Keep going - you're building neural pathways!`;
+            } else {
+                return `Incredible! "${habit.name}" is becoming automatic. Consider adding a complementary habit or increasing the challenge slightly.`;
+            }
+        }
+
+        // AI Background Assistant Functions
+        function enableAIBackgroundAssistant() {
+            if (!aiBackgroundAssistant.enabled) {
+                aiBackgroundAssistant.enabled = true;
+                startActivityMonitoring();
+                showAISuggestion("🤖 AI Background Assistant enabled! I'll now provide contextual suggestions based on your activity.");
+            }
+        }
+
+        function startActivityMonitoring() {
+            // Monitor user activity and provide suggestions
+            setInterval(() => {
+                if (aiBackgroundAssistant.enabled) {
+                    checkForSuggestions();
+                }
+            }, 30000); // Check every 30 seconds
+            
+            // Monitor section changes
+            const originalShowSection = window.showSection;
+            window.showSection = function(sectionId) {
+                originalShowSection(sectionId);
+                aiBackgroundAssistant.lastActivity = {
+                    type: 'section_change',
+                    section: sectionId,
+                    timestamp: Date.now()
+                };
+                
+                // Provide contextual suggestions
+                setTimeout(() => {
+                    provideSectionSuggestion(sectionId);
+                }, 2000);
+            };
+        }
+
+        function checkForSuggestions() {
+            const now = Date.now();
+            const lastActivity = aiBackgroundAssistant.lastActivity;
+            
+            if (!lastActivity) return;
+            
+            const timeSinceActivity = now - lastActivity.timestamp;
+            
+            // Suggest break after 25 minutes of activity
+            if (timeSinceActivity > 25 * 60 * 1000 && timeSinceActivity < 26 * 60 * 1000) {
+                showAISuggestion("⏰ You've been working for 25 minutes. Consider taking a short break or starting a focus session!");
+            }
+            
+            // Suggest habit completion based on time
+            checkHabitReminders();
+        }
+
+        function checkHabitReminders() {
+            const now = new Date();
+            const currentTime = now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0');
+            const today = now.toDateString();
+            
+            habits.forEach(habit => {
+                if (habit.reminderTime === currentTime && 
+                    habit.aiPreferences.reminders &&
+                    (!habit.lastCompleted || new Date(habit.lastCompleted).toDateString() !== today)) {
+                    
+                    showAISuggestion(`⏰ Reminder: Time for "${habit.name}"! ${getMotivationalMessage(habit)}`);
+                }
+            });
+        }
+
+        function getMotivationalMessage(habit) {
+            const messages = [
+                "You've got this! 💪",
+                "Small steps, big results! 🌟",
+                "Consistency is key! 🔑",
+                "Building better habits, one day at a time! 📈",
+                "Your future self will thank you! 🙏"
+            ];
+            return messages[Math.floor(Math.random() * messages.length)];
+        }
+
+        function provideSectionSuggestion(sectionId) {
+            const suggestions = {
+                'focus-timer': [
+                    "💡 Try the Pomodoro technique: 25 minutes focused work, 5 minute break!",
+                    "🎯 Set a specific goal for this focus session to maximize productivity.",
+                    "📱 Consider putting your phone in another room to minimize distractions."
+                ],
+                'ideas': [
+                    "🧠 For better ideas, try the 'Yes, and...' technique - build on every thought!",
+                    "💭 Consider mind mapping your ideas to see connections and patterns.",
+                    "🎨 Sometimes the best ideas come when you're not trying - take a walk first!"
+                ],
+                'projects': [
+                    "📋 Break large projects into smaller, actionable tasks for better progress.",
+                    "🎯 Set clear deadlines and priorities to stay focused on what matters most.",
+                    "📊 Regular project reviews help identify bottlenecks and opportunities."
+                ],
+                'habit-tracker': [
+                    "🌱 Start small with habits - 1% better every day compounds to amazing results!",
+                    "🔗 Stack new habits onto existing routines for better success rates.",
+                    "📈 Track your progress visually - seeing improvement is motivating!"
+                ]
+            };
+            
+            const sectionSuggestions = suggestions[sectionId];
+            if (sectionSuggestions && Math.random() < 0.3) { // 30% chance to show suggestion
+                const suggestion = sectionSuggestions[Math.floor(Math.random() * sectionSuggestions.length)];
+                setTimeout(() => {
+                    showAISuggestion(suggestion);
+                }, 3000);
+            }
+        }
+
+        function showAISuggestion(message) {
+            const popup = document.getElementById('ai-assistant-popup');
+            const messageElement = document.getElementById('ai-popup-message');
+            
+            messageElement.textContent = message;
+            popup.style.display = 'block';
+            
+            // Auto-dismiss after 10 seconds
+            setTimeout(() => {
+                if (popup.style.display === 'block') {
+                    closeAIPopup();
+                }
+            }, 10000);
+        }
+
+        function closeAIPopup() {
+            document.getElementById('ai-assistant-popup').style.display = 'none';
+        }
+
+        function acceptAISuggestion() {
+            // Could implement specific actions based on suggestion type
+            closeAIPopup();
+            showAISuggestion("Thanks for the feedback! I'll continue learning your preferences.");
+        }
+
+        function dismissAISuggestion() {
+            closeAIPopup();
+        }
+
+        function deleteHabit(habitId) {
+            if (confirm('Are you sure you want to delete this habit?')) {
+                habits = habits.filter(h => h.id !== habitId);
+                localStorage.setItem('habits', JSON.stringify(habits));
+                displayHabits();
+                updateHabitStats();
+            }
+        }
+
+        function viewHabitDetails(habitId) {
+            const habit = habits.find(h => h.id === habitId);
+            if (!habit) return;
+            
+            const completionRate = habit.completions.length / Math.max(Math.floor((Date.now() - new Date(habit.createdAt)) / (1000 * 60 * 60 * 24)), 1);
+            const analysis = generateSpecificHabitAdvice(habit);
+            
+            showAISuggestion(`📊 "${habit.name}" Analysis:\n\n• Current streak: ${habit.streak} days\n• Total completions: ${habit.completions.length}\n• Success rate: ${Math.round(completionRate * 100)}%\n\n${analysis}`);
+        }
+
+        // Voice Input (Placeholder)
+        function startVoiceInput(context) {
+            alert('Voice input feature would be implemented here. For now, please type your input.');
+        }
+
+    /**
+     * Render a mind map diagram inside the mindmap-container using provided Mermaid code.
+     * Also displays export buttons for image and printing once a diagram is generated.
+     * @param {string} promptText - The user-provided description for the mind map
+     * @param {string} mermaidCode - The Mermaid syntax for the diagram
+     */
+    function renderMindMapDiagram(promptText, mermaidCode) {
+        const container = document.getElementById('mindmap-container');
+        const diagramId = 'diagram-' + Date.now();
+        // Build the diagram markup
+        container.innerHTML = `
+            <div class="mb-3">
+                <h6>${promptText}</h6>
+                <small class="text-muted">Generated: ${new Date().toLocaleString()}</small>
+            </div>
+            <div class="mermaid" id="${diagramId}">${mermaidCode}</div>
+        `;
+        // Initialize the diagram
+        mermaid.init(undefined, `#${diagramId}`);
+        // Show export buttons now that a diagram exists
+        const exportButtons = document.getElementById('mindmap-export-buttons');
+        if (exportButtons) {
+            exportButtons.style.display = 'flex';
+        }
+        // Show refresh button after a successful render
+        const refreshButtons = document.getElementById('mindmap-refresh-buttons');
+        if (refreshButtons) {
+            refreshButtons.style.display = 'flex';
+        }
+    }
+
+    /**
+     * Export the currently displayed mind map diagram as a PNG image using html2canvas.
+     * Shows an alert if html2canvas is unavailable (e.g., offline).
+     */
+    function exportMindMapImage() {
+        const container = document.getElementById('mindmap-container');
+        if (!window.html2canvas) {
+            alert('Image export library is not loaded. Please ensure an internet connection and try again.');
+            return;
+        }
+        html2canvas(container).then(canvas => {
+            const link = document.createElement('a');
+            link.download = 'mindmap.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }).catch(() => {
+            alert('Failed to export the mind map as an image.');
+        });
+    }
+
+    /**
+     * Print the current mind map diagram. Opens a new window containing the diagram and calls window.print().
+     * If the Mermaid library is available in the print window, it will re-initialize the diagram before printing.
+     */
+    function printMindMap() {
+        const diagramContainer = document.getElementById('mindmap-container');
+        const printWindow = window.open('', '', 'width=800,height=600');
+        // Basic document structure
+        printWindow.document.write('<html><head><title>Print Mind Map</title>');
+        printWindow.document.write('<style>body{margin:0;padding:20px;font-family:Arial;} .mermaid{width:100%;}</style>');
+        printWindow.document.write('</head><body>');
+        printWindow.document.write(diagramContainer.innerHTML);
+        printWindow.document.write('</body></html>');
+        printWindow.document.close();
+        printWindow.focus();
+        // If Mermaid is available in the new window, re-render diagrams before printing
+        if (window.mermaid) {
+            printWindow.mermaid = window.mermaid;
+            setTimeout(() => {
+                try {
+                    printWindow.mermaid.init(undefined, printWindow.document.querySelectorAll('.mermaid'));
+                } catch (err) {
+                    // ignore errors
+                }
+                printWindow.print();
+            }, 500);
+        } else {
+            printWindow.print();
+        }
+    }
+
+    /**
+     * Refresh the current mind map by triggering the createMindMap function again.
+     * This allows the user to attempt a new AI generation if the previous attempt failed.
+     */
+    function refreshMindMap() {
+        createMindMap();
+    }
+
+        // Initialize on load
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                updateDashboard();
+                loadAchievements();
+                displayHabits();
+                updateHabitStats();
+                
+                // Enable AI assistant after a short delay
+                setTimeout(() => {
+                    enableAIBackgroundAssistant();
+                }, 3000);
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
+
